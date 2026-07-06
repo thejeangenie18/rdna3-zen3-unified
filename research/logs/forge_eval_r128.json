@@ -1,0 +1,212 @@
+[
+  {
+    "index": 0,
+    "instruction": "Write a Python function that returns the last element of a list.",
+    "similarity": 0.7671232876712328,
+    "expected": "def last_item(xs):\nreturn xs[-1]",
+    "actual": "def get_last_element(lst):\nreturn lst[-1]"
+  },
+  {
+    "index": 1,
+    "instruction": "Fix the bug: this function should return True only if all numbers are even.",
+    "similarity": 0.4520547945205479,
+    "expected": "def all_even(nums):\nreturn all(n % 2 == 0 for n in nums)",
+    "actual": "def all_even(numbers):\nfor number in numbers:\nif number % 2 != 0:\nreturn False\nreturn True"
+  },
+  {
+    "index": 2,
+    "instruction": "Given a string, return it reversed.",
+    "similarity": 1.0,
+    "expected": "def reverse_string(s):\nreturn s[::-1]",
+    "actual": "def reverse_string(s):\nreturn s[::-1]"
+  },
+  {
+    "index": 3,
+    "instruction": "Write a function that counts vowels in a string.",
+    "similarity": 1.0,
+    "expected": "def count_vowels(s):\nreturn sum(c.lower() in 'aeiou' for c in s)",
+    "actual": "def count_vowels(s):\nreturn sum(c.lower() in 'aeiou' for c in s)"
+  },
+  {
+    "index": 4,
+    "instruction": "According to ARIA practices, what role should a modal dialog container use?",
+    "similarity": 0.631578947368421,
+    "expected": "role=\"dialog\"",
+    "actual": "dialog"
+  },
+  {
+    "index": 5,
+    "instruction": "In a menu button pattern, what ARIA attribute indicates whether the menu is open?",
+    "similarity": 1.0,
+    "expected": "aria-expanded",
+    "actual": "aria-expanded"
+  },
+  {
+    "index": 6,
+    "instruction": "What ARIA role should be used for a collapsible tree item?",
+    "similarity": 0.6956521739130435,
+    "expected": "role=\"treeitem\"",
+    "actual": "treeitem"
+  },
+  {
+    "index": 7,
+    "instruction": "A box contains 12 apples. You buy 3 more boxes. How many apples total?",
+    "similarity": 1.0,
+    "expected": "48",
+    "actual": "48"
+  },
+  {
+    "index": 8,
+    "instruction": "What is 15 more than 27?",
+    "similarity": 1.0,
+    "expected": "42",
+    "actual": "42"
+  },
+  {
+    "index": 9,
+    "instruction": "A class has 18 students. 7 more join. How many now?",
+    "similarity": 1.0,
+    "expected": "25",
+    "actual": "25"
+  },
+  {
+    "index": 10,
+    "instruction": "According to axe-core, what WCAG SC does the 'color-contrast' rule map to?",
+    "similarity": 1.0,
+    "expected": "WCAG 1.4.3",
+    "actual": "WCAG 1.4.3"
+  },
+  {
+    "index": 11,
+    "instruction": "What does the axe-core rule 'image-alt' check for?",
+    "similarity": 0.4791666666666667,
+    "expected": "Images must have alternate text",
+    "actual": "Ensure every image with an alternative text has a non-empty value"
+  },
+  {
+    "index": 12,
+    "instruction": "What does the axe-core rule 'label' require?",
+    "similarity": 0.3,
+    "expected": "Form controls must have associated labels",
+    "actual": "Labels must exist for all form controls"
+  },
+  {
+    "index": 13,
+    "instruction": "What does the axe-core rule 'button-name' ensure?",
+    "similarity": 0.5,
+    "expected": "Buttons must have accessible names",
+    "actual": "Ensure <button> elements have discernible text"
+  },
+  {
+    "index": 14,
+    "instruction": "What does the axe-core rule 'link-name' ensure?",
+    "similarity": 0.75,
+    "expected": "Links must have accessible names",
+    "actual": "Links must have discernible text"
+  },
+  {
+    "index": 15,
+    "instruction": "What does the axe-core rule 'aria-hidden-focus' prevent?",
+    "similarity": 0.10256410256410256,
+    "expected": "Focusable elements must not be inside aria-hidden containers",
+    "actual": "Elements with an ARIA role that is not visible to assistive technologies should not be focusable"
+  },
+  {
+    "index": 16,
+    "instruction": "What does the axe-core rule 'duplicate-id' detect?",
+    "similarity": 0.4067796610169492,
+    "expected": "Duplicate id attributes",
+    "actual": "Elements must not have duplicate ids"
+  },
+  {
+    "index": 17,
+    "instruction": "What does the axe-core rule 'html-has-lang' require?",
+    "similarity": 0.6753246753246753,
+    "expected": "The html element must have a lang attribute",
+    "actual": "Ensure <html> has a lang attribute"
+  },
+  {
+    "index": 18,
+    "instruction": "What does the axe-core rule 'region' check for?",
+    "similarity": 0.6588235294117647,
+    "expected": "Landmark regions must have accessible names",
+    "actual": "Ensure every region has an accessible name"
+  },
+  {
+    "index": 19,
+    "instruction": "What does the axe-core rule 'aria-roles' validate?",
+    "similarity": 1.0,
+    "expected": "ARIA roles must be valid",
+    "actual": "ARIA roles must be valid"
+  },
+  {
+    "index": 20,
+    "instruction": "Which WCAG SC does axe-core 'image-alt' map to?",
+    "similarity": 1.0,
+    "expected": "WCAG 1.1.1",
+    "actual": "WCAG 1.1.1"
+  },
+  {
+    "index": 21,
+    "instruction": "Which WCAG SC does axe-core 'label' map to?",
+    "similarity": 1.0,
+    "expected": "WCAG 3.3.2",
+    "actual": "WCAG 3.3.2"
+  },
+  {
+    "index": 22,
+    "instruction": "Which WCAG SC does axe-core 'button-name' map to?",
+    "similarity": 1.0,
+    "expected": "WCAG 4.1.2",
+    "actual": "WCAG 4.1.2"
+  },
+  {
+    "index": 23,
+    "instruction": "Which WCAG SC does axe-core 'link-name' map to?",
+    "similarity": 1.0,
+    "expected": "WCAG 2.4.4",
+    "actual": "WCAG 2.4.4"
+  },
+  {
+    "index": 24,
+    "instruction": "Which WCAG SC does axe-core 'color-contrast' map to?",
+    "similarity": 1.0,
+    "expected": "WCAG 1.4.3",
+    "actual": "WCAG 1.4.3"
+  },
+  {
+    "index": 25,
+    "instruction": "In the accessibility tree, what is the computed name of a button with aria-label=\"Submit\"?",
+    "similarity": 1.0,
+    "expected": "Submit",
+    "actual": "Submit"
+  },
+  {
+    "index": 26,
+    "instruction": "In the accessibility tree, what is the role of an element with role=\"navigation\"?",
+    "similarity": 1.0,
+    "expected": "navigation",
+    "actual": "navigation"
+  },
+  {
+    "index": 27,
+    "instruction": "In the accessibility tree, what is the role of an element with role=\"heading\" and aria-level=\"2\"?",
+    "similarity": 0.6363636363636364,
+    "expected": "heading level 2",
+    "actual": "heading"
+  },
+  {
+    "index": 28,
+    "instruction": "In the accessibility tree, what is the name of an input with a <label>Username</label>?",
+    "similarity": 1.0,
+    "expected": "Username",
+    "actual": "Username"
+  },
+  {
+    "index": 29,
+    "instruction": "In the accessibility tree, what is the role of an element with role=\"checkbox\"?",
+    "similarity": 1.0,
+    "expected": "checkbox",
+    "actual": "checkbox"
+  }
+]

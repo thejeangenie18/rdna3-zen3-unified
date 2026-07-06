@@ -1,0 +1,240 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" width="760" height="480" role="img" aria-labelledby="fig1-title fig1-desc" font-family="Helvetica, Arial, sans-serif">
+
+  <title id="fig1-title">Figure 1. ADA Title III federal accessibility lawsuit filings (2010-2024) and constructed LLM ambiguity-drift proxy index</title>
+  <desc id="fig1-desc">A dual-axis line chart. The blue solid line shows ADA Title III federal lawsuit filings rising from approximately 400 in 2010, accelerating sharply from 2017, peaking above 11,000 in 2021, then declining to 8,800 by 2024. The amber dashed line shows a constructed illustrative proxy index for LLM ambiguity-driven drift, rising slowly from 0.02 in 2010 and accelerating from 2018, reaching 0.85 by 2024. Both series are normalized to independent axes. Correlation does not imply causation.</desc>
+
+  <rect width="760" height="480" fill="#ffffff"/>
+
+  <!-- ============================================================
+       LAYOUT CONSTANTS
+       Plot area: x=70..680, y=30..330  (610w x 300h)
+       Left axis: lawsuit filings 0-13000
+       Right axis: proxy index 0-1.0
+  ============================================================ -->
+
+  <!-- BACKGROUND PLOT AREA -->
+  <rect x="70" y="30" width="610" height="300" fill="#fafaf9" stroke="#e1e0d9" stroke-width="0.5"/>
+
+  <!-- HORIZONTAL GRIDLINES (0, 2k, 4k, 6k, 8k, 10k, 12k) -->
+  <!-- y = 30 + 300 - (val/13000)*300 -->
+  <!-- 0    => y=330 -->
+  <!-- 2000 => y=330 - 300*2000/13000 = 330 - 46.15 = 283.85 -->
+  <!-- 4000 => y=330 - 300*4000/13000 = 330 - 92.31 = 237.69 -->
+  <!-- 6000 => y=330 - 300*6000/13000 = 330 - 138.46 = 191.54 -->
+  <!-- 8000 => y=330 - 300*8000/13000 = 330 - 184.62 = 145.38 -->
+  <!-- 10000=> y=330 - 300*10000/13000= 330 - 230.77 = 99.23 -->
+  <!-- 12000=> y=330 - 300*12000/13000= 330 - 276.92 = 53.08 -->
+  <line x1="70" y1="330" x2="680" y2="330" stroke="#e1e0d9" stroke-width="1"/>
+  <line x1="70" y1="284" x2="680" y2="284" stroke="#e1e0d9" stroke-width="0.7" stroke-dasharray="4,3"/>
+  <line x1="70" y1="238" x2="680" y2="238" stroke="#e1e0d9" stroke-width="0.7" stroke-dasharray="4,3"/>
+  <line x1="70" y1="192" x2="680" y2="192" stroke="#e1e0d9" stroke-width="0.7" stroke-dasharray="4,3"/>
+  <line x1="70" y1="145" x2="680" y2="145" stroke="#e1e0d9" stroke-width="0.7" stroke-dasharray="4,3"/>
+  <line x1="70" y1="99"  x2="680" y2="99"  stroke="#e1e0d9" stroke-width="0.7" stroke-dasharray="4,3"/>
+  <line x1="70" y1="53"  x2="680" y2="53"  stroke="#e1e0d9" stroke-width="0.7" stroke-dasharray="4,3"/>
+
+  <!-- LEFT AXIS LABELS (lawsuit filings) -->
+  <text x="64" y="333" text-anchor="end" font-size="9" fill="#2a78d6">0</text>
+  <text x="64" y="287" text-anchor="end" font-size="9" fill="#2a78d6">2k</text>
+  <text x="64" y="241" text-anchor="end" font-size="9" fill="#2a78d6">4k</text>
+  <text x="64" y="195" text-anchor="end" font-size="9" fill="#2a78d6">6k</text>
+  <text x="64" y="148" text-anchor="end" font-size="9" fill="#2a78d6">8k</text>
+  <text x="64" y="102" text-anchor="end" font-size="9" fill="#2a78d6">10k</text>
+  <text x="64" y="56"  text-anchor="end" font-size="9" fill="#2a78d6">12k</text>
+
+  <!-- LEFT AXIS TITLE -->
+  <text transform="translate(14,180) rotate(-90)" text-anchor="middle" font-size="9.5" font-weight="500" fill="#2a78d6">Federal lawsuit filings</text>
+
+  <!-- RIGHT AXIS LABELS (proxy index 0-1) -->
+  <!-- right axis y: y = 30 + 300*(1-val) -->
+  <!-- 0.0 => 330, 0.2=>270, 0.4=>210, 0.6=>150, 0.8=>90, 1.0=>30 -->
+  <text x="686" y="333" text-anchor="start" font-size="9" fill="#b87800">0.00</text>
+  <text x="686" y="273" text-anchor="start" font-size="9" fill="#b87800">0.20</text>
+  <text x="686" y="213" text-anchor="start" font-size="9" fill="#b87800">0.40</text>
+  <text x="686" y="153" text-anchor="start" font-size="9" fill="#b87800">0.60</text>
+  <text x="686" y="93"  text-anchor="start" font-size="9" fill="#b87800">0.80</text>
+  <text x="686" y="33"  text-anchor="start" font-size="9" fill="#b87800">1.00</text>
+
+  <!-- RIGHT AXIS TITLE -->
+  <text transform="translate(748,180) rotate(90)" text-anchor="middle" font-size="9.5" font-weight="500" fill="#b87800">Proxy index (0-1, constructed illustrative)</text>
+
+  <!-- X AXIS TICK MARKS + LABELS -->
+  <!-- 15 years: 2010-2024, x spacing = 610/14 = 43.57 per year -->
+  <!-- x_n = 70 + n * 43.57 -->
+  <!-- 2010 n=0  x=70 -->
+  <!-- 2011 n=1  x=113.6 -->
+  <!-- 2012 n=2  x=157.1 -->
+  <!-- 2013 n=3  x=200.7 -->
+  <!-- 2014 n=4  x=244.3 -->
+  <!-- 2015 n=5  x=287.9 -->
+  <!-- 2016 n=6  x=331.4 -->
+  <!-- 2017 n=7  x=375.0 -->
+  <!-- 2018 n=8  x=418.6 -->
+  <!-- 2019 n=9  x=462.1 -->
+  <!-- 2020 n=10 x=505.7 -->
+  <!-- 2021 n=11 x=549.3 -->
+  <!-- 2022 n=12 x=592.9 -->
+  <!-- 2023 n=13 x=636.4 -->
+  <!-- 2024 n=14 x=680.0 -->
+
+  <g font-size="9" fill="#898781" text-anchor="middle">
+    <text x="70"    y="348">2010</text>
+    <text x="113.6" y="348">2011</text>
+    <text x="157.1" y="348">2012</text>
+    <text x="200.7" y="348">2013</text>
+    <text x="244.3" y="348">2014</text>
+    <text x="287.9" y="348">2015</text>
+    <text x="331.4" y="348">2016</text>
+    <text x="375"   y="348">2017</text>
+    <text x="418.6" y="348">2018</text>
+    <text x="462.1" y="348">2019</text>
+    <text x="505.7" y="348">2020</text>
+    <text x="549.3" y="348">2021</text>
+    <text x="592.9" y="348">2022</text>
+    <text x="636.4" y="348">2023</text>
+    <text x="680"   y="348">2024</text>
+  </g>
+
+  <!-- AXIS BORDER LINES -->
+  <line x1="70" y1="30" x2="70" y2="330" stroke="#c3c2b7" stroke-width="1"/>
+  <line x1="680" y1="30" x2="680" y2="330" stroke="#c3c2b7" stroke-width="1"/>
+  <line x1="70" y1="330" x2="680" y2="330" stroke="#c3c2b7" stroke-width="1"/>
+
+  <!-- ============================================================
+       DATA SERIES: LAWSUIT FILINGS (Blue solid)
+       Formula: x = 70 + n*43.57
+                y = 330 - (val/13000)*300
+       Data: 400,500,600,2722,4436,4789,6601,7663,10163,11053,10982,11452,8694,8227,8800
+       y values:
+         400  => 330 - 9.23  = 320.77 ~ 321
+         500  => 330 - 11.54 = 318.46 ~ 318
+         600  => 330 - 13.85 = 316.15 ~ 316
+         2722 => 330 - 62.82 = 267.18 ~ 267
+         4436 => 330 - 102.4 = 227.6  ~ 228
+         4789 => 330 - 110.5 = 219.5  ~ 220
+         6601 => 330 - 152.3 = 177.7  ~ 178
+         7663 => 330 - 176.8 = 153.2  ~ 153
+         10163=> 330 - 234.5 = 95.5   ~ 96
+         11053=> 330 - 255.1 = 74.9   ~ 75
+         10982=> 330 - 253.5 = 76.5   ~ 77
+         11452=> 330 - 264.3 = 65.7   ~ 66
+         8694 => 330 - 200.6 = 129.4  ~ 129
+         8227 => 330 - 189.8 = 140.2  ~ 140
+         8800 => 330 - 203.1 = 126.9  ~ 127
+  ============================================================ -->
+
+  <!-- Shaded fill under lawsuit line -->
+  <polygon points="
+    70,321 113.6,318 157.1,316 200.7,267 244.3,228 287.9,220 331.4,178
+    375,153 418.6,96 462.1,75 505.7,77 549.3,66 592.9,129 636.4,140 680,127
+    680,330 70,330"
+    fill="#2a78d6" fill-opacity="0.07" stroke="none"/>
+
+  <!-- Lawsuit line -->
+  <polyline points="
+    70,321 113.6,318 157.1,316 200.7,267 244.3,228 287.9,220 331.4,178
+    375,153 418.6,96 462.1,75 505.7,77 549.3,66 592.9,129 636.4,140 680,127"
+    fill="none" stroke="#2a78d6" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Dots on lawsuit line -->
+  <!-- Estimate years (2010-2012): open dots with dashed ring -->
+  <circle cx="70"    cy="321" r="4" fill="white" stroke="#2a78d6" stroke-width="1.5" stroke-dasharray="2,1"/>
+  <circle cx="113.6" cy="318" r="4" fill="white" stroke="#2a78d6" stroke-width="1.5" stroke-dasharray="2,1"/>
+  <circle cx="157.1" cy="316" r="4" fill="white" stroke="#2a78d6" stroke-width="1.5" stroke-dasharray="2,1"/>
+  <!-- Verified years (2013-2024): solid dots -->
+  <circle cx="200.7" cy="267" r="4" fill="#2a78d6" stroke="white" stroke-width="1.5"/>
+  <circle cx="244.3" cy="228" r="4" fill="#2a78d6" stroke="white" stroke-width="1.5"/>
+  <circle cx="287.9" cy="220" r="4" fill="#2a78d6" stroke="white" stroke-width="1.5"/>
+  <circle cx="331.4" cy="178" r="4" fill="#2a78d6" stroke="white" stroke-width="1.5"/>
+  <circle cx="375"   cy="153" r="4" fill="#2a78d6" stroke="white" stroke-width="1.5"/>
+  <circle cx="418.6" cy="96"  r="4" fill="#2a78d6" stroke="white" stroke-width="1.5"/>
+  <circle cx="462.1" cy="75"  r="4" fill="#2a78d6" stroke="white" stroke-width="1.5"/>
+  <circle cx="505.7" cy="77"  r="4" fill="#2a78d6" stroke="white" stroke-width="1.5"/>
+  <circle cx="549.3" cy="66"  r="4" fill="#2a78d6" stroke="white" stroke-width="1.5"/>
+  <circle cx="592.9" cy="129" r="4" fill="#2a78d6" stroke="white" stroke-width="1.5"/>
+  <circle cx="636.4" cy="140" r="4" fill="#2a78d6" stroke="white" stroke-width="1.5"/>
+  <circle cx="680"   cy="127" r="4" fill="#2a78d6" stroke="white" stroke-width="1.5"/>
+
+  <!-- ============================================================
+       DATA SERIES: PROXY INDEX (Amber dashed)
+       Formula: x = 70 + n*43.57
+                y = 330 - val*300
+       Data: 0.02,0.03,0.04,0.06,0.08,0.10,0.13,0.18,0.30,0.42,0.55,0.68,0.75,0.80,0.85
+       y values:
+         0.02 => 330 - 6   = 324
+         0.03 => 330 - 9   = 321
+         0.04 => 330 - 12  = 318
+         0.06 => 330 - 18  = 312
+         0.08 => 330 - 24  = 306
+         0.10 => 330 - 30  = 300
+         0.13 => 330 - 39  = 291
+         0.18 => 330 - 54  = 276
+         0.30 => 330 - 90  = 240
+         0.42 => 330 - 126 = 204
+         0.55 => 330 - 165 = 165
+         0.68 => 330 - 204 = 126
+         0.75 => 330 - 225 = 105
+         0.80 => 330 - 240 = 90
+         0.85 => 330 - 255 = 75
+  ============================================================ -->
+
+  <!-- Proxy index line (dashed amber) -->
+  <polyline points="
+    70,324 113.6,321 157.1,318 200.7,312 244.3,306 287.9,300 331.4,291
+    375,276 418.6,240 462.1,204 505.7,165 549.3,126 592.9,105 636.4,90 680,75"
+    fill="none" stroke="#eda100" stroke-width="2.5" stroke-dasharray="7,5"
+    stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Dots on proxy line (diamonds for visual distinction) -->
+  <g fill="#eda100" stroke="white" stroke-width="1.5">
+    <polygon points="70,318  74,324  70,330  66,324" />
+    <polygon points="113.6,315  117.6,321  113.6,327  109.6,321" />
+    <polygon points="157.1,312  161.1,318  157.1,324  153.1,318" />
+    <polygon points="200.7,306  204.7,312  200.7,318  196.7,312" />
+    <polygon points="244.3,300  248.3,306  244.3,312  240.3,306" />
+    <polygon points="287.9,294  291.9,300  287.9,306  283.9,300" />
+    <polygon points="331.4,285  335.4,291  331.4,297  327.4,291" />
+    <polygon points="375,270    379,276    375,282    371,276"    />
+    <polygon points="418.6,234  422.6,240  418.6,246  414.6,240" />
+    <polygon points="462.1,198  466.1,204  462.1,210  458.1,204" />
+    <polygon points="505.7,159  509.7,165  505.7,171  501.7,165" />
+    <polygon points="549.3,120  553.3,126  549.3,132  545.3,126" />
+    <polygon points="592.9,99   596.9,105  592.9,111  588.9,105" />
+    <polygon points="636.4,84   640.4,90   636.4,96   632.4,90"  />
+    <polygon points="680,69     684,75     680,81     676,75"     />
+  </g>
+
+  <!-- ============================================================
+       ANNOTATION: "2013: Seyfarth Shaw tracking begins"
+  ============================================================ -->
+  <line x1="200.7" y1="267" x2="200.7" y2="245" stroke="#888" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <rect x="136" y="228" width="134" height="16" rx="3" fill="white" fill-opacity="0.9" stroke="#cccccc" stroke-width="0.5"/>
+  <text x="203" y="240" text-anchor="middle" font-size="8.5" fill="#52514e">Verified data begins (2013)</text>
+
+  <!-- ANNOTATION: "GPT-3 released" at 2020 -->
+  <line x1="505.7" y1="165" x2="505.7" y2="140" stroke="#b87800" stroke-width="0.8" stroke-dasharray="2,2"/>
+  <rect x="462" y="122" width="98" height="16" rx="3" fill="white" fill-opacity="0.9" stroke="#e8c060" stroke-width="0.5"/>
+  <text x="511" y="134" text-anchor="middle" font-size="8.5" fill="#b87800">Large LLM era begins</text>
+
+  <!-- ============================================================
+       LEGEND BOX
+  ============================================================ -->
+  <rect x="72" y="36" width="310" height="52" rx="4" fill="white" fill-opacity="0.92" stroke="#e1e0d9" stroke-width="0.8"/>
+
+  <!-- Legend item 1: lawsuit line -->
+  <line x1="84" y1="54" x2="106" y2="54" stroke="#2a78d6" stroke-width="2.5"/>
+  <circle cx="95" cy="54" r="3.5" fill="#2a78d6" stroke="white" stroke-width="1.5"/>
+  <text x="112" y="58" font-size="9" fill="#1a1a1a">ADA Title III federal filings (2013-2024 verified; 2010-2012 estimated)</text>
+
+  <!-- Legend item 2: proxy line -->
+  <line x1="84" y1="74" x2="106" y2="74" stroke="#eda100" stroke-width="2.5" stroke-dasharray="6,4"/>
+  <polygon points="95,68  99,74  95,80  91,74" fill="#eda100" stroke="white" stroke-width="1.5"/>
+  <text x="112" y="78" font-size="9" fill="#1a1a1a">LLM ambiguity-drift proxy index (constructed illustrative, normalized 0-1)</text>
+
+  <!-- ============================================================
+       ESTIMATE BAND ANNOTATION (2010-2012 shading)
+  ============================================================ -->
+  <rect x="70" y="30" width="88" height="300" fill="#f0eeee" fill-opacity="0.35" stroke="none"/>
+  <text x="74" y="50" font-size="8" fill="#888" transform="rotate(-90,74,50)"></text>
+  <text x="113.5" y="360" text-anchor="middle" font-size="8" fill="#888">est.</text>
+
+</svg>
