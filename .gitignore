@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+models/
+.env
+venv/
+*.swp
+.vscode
