@@ -12,6 +12,7 @@ Jillian Taylor July 1st, 2026
 
 <section role="region" aria-labelledby="section-2-table-of-contents">
 <a id="section-2-table-of-contents"></a>
+
 ## Table of Contents
 <nav role="navigation" aria-label="Table of contents">
 aria-label="Table of contents">
@@ -87,6 +88,7 @@ aria-label="Table of contents">
 </nav>
 <section role="region" aria-labelledby="section-3-brief">
 <a id="section-3-brief"></a>
+
 ## Brief
 
 I did not stumble into home research on purpose. I started with a personal project, something small and practical, and I used Copilot tools because they made the work easier. What surprised me was how quickly those tools expanded the scope of what I could do. A simple project turned into structured investigation, dataset curation, failure analysis, and reproducible testing. I did not plan to build a research workflow from home, but the combination of accessible software, clear constraints, and neurodivergent pattern recognition made it possible. This article explains how that happened and how others can build their own version of a home research environment that fits their cognitive style and available tools.

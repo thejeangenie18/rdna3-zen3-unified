@@ -1,10 +1,12 @@
 
 <section role="region" aria-labelledby="section-1-unlocking-rdna3-for-ai-workloads">
 <a id="section-1-unlocking-rdna3-for-ai-workloads"></a>
+
 # Unlocking RDNA3 for AI Workloads
 
 <section role="region" aria-labelledby="section-2-isa-level-hazard-documentation-a-stable-qlora-pipeline-and-an-unexpected-research-finding-in-accessibility-structured-corpora">
 <a id="section-2-isa-level-hazard-documentation-a-stable-qlora-pipeline-and-an-unexpected-research-finding-in-accessibility-structured-corpora"></a>
+
 ## ISA-Level Hazard Documentation, a Stable QLoRA Pipeline, and an Unexpected Research Finding in Accessibility-Structured Corpora
 
 > "The internet was built for disabled people. AI wasn't."
@@ -29,6 +31,7 @@ Colorado, USA · June 2026
 </section>
 <section role="region" aria-labelledby="section-3-table-of-contents">
 <a id="section-3-table-of-contents"></a>
+
 ## Table of Contents
 <nav role="navigation" aria-label="Table of contents">
 aria-label="Table of contents">
@@ -82,6 +85,7 @@ aria-label="Table of contents">
 </nav>
 <section role="region" aria-labelledby="section-4-1-executive-summary">
 <a id="section-4-1-executive-summary"></a>
+
 ## 1. Executive Summary
 
 That opening line came from within my own disability and accessibility community. It reframed the entire project. The internet's foundational accessibility features (semantic structure, keyboard navigation, and screen reader compatibility) were created because disabled people needed them. Those same structural properties turn out to be exactly what AI systems need to produce reliable and deterministic output. The community recognized the pattern long before the research confirmed it.
@@ -102,6 +106,7 @@ The 609 page AMD RDNA3 ISA is not supplementary reading. It is the key to unlock
 </section>
 <section role="region" aria-labelledby="section-5-2-what-this-submission-contains">
 <a id="section-5-2-what-this-submission-contains"></a>
+
 ## 2. What This Submission Contains
 
 This submission includes the following components:  
@@ -126,6 +131,7 @@ These behaviors were observed independently across systems. Only the ones reprod
 </section>
 <section role="region" aria-labelledby="section-6-3-the-problem-two-communities-one-pattern-of-silent-failure">
 <a id="section-6-3-the-problem-two-communities-one-pattern-of-silent-failure"></a>
+
 ## 3. The Problem: Two Communities, One Pattern of Silent Failure
 
 This project began at the intersection of two communities that rarely appear in the same technical document: the AMD developer community and the disability and accessibility community. Both were experiencing the same failure mode. Neither had the full picture.
@@ -145,6 +151,7 @@ The community conclusion was understandable: RDNA3 is not suitable for AI traini
 
 <section role="region" aria-labelledby="section-7-31-the-framework-assumption-problem">
 <a id="section-7-31-the-framework-assumption-problem"></a>
+
 ### 3.1 The Framework Assumption Problem
 
 Triton's kernel generator, FlashAttention's fused attention implementation, and the PyTorch ROCm backend were all designed with NVIDIA's memory model as the implicit reference. RDNA3's memory model is different in specific, non obvious, and consequential ways:  
@@ -159,6 +166,7 @@ None of these failures announce themselves. No exception is thrown. No warning a
 </section>
 <section role="region" aria-labelledby="section-8-32-the-structural-parallel-my-community-identified">
 <a id="section-8-32-the-structural-parallel-my-community-identified"></a>
+
 ### 3.2 The Structural Parallel My Community Identified
 
 My disability community members had been describing this exact failure mode for years. Not in GPU kernel terms, but in lived experience terms. A healthcare portal that accepted their accommodation request and filed it nowhere. A benefits system that processed their application and returned a confirmation that meant nothing. An AI assistant that generated a fluent and confident summary of their legal rights that was entirely fabricated.
@@ -173,6 +181,7 @@ The information existed. The structure to surface it did not. The failures were 
 </section>
 <section role="region" aria-labelledby="section-9-4-why-this-matters-for-the-amd-community">
 <a id="section-9-4-why-this-matters-for-the-amd-community"></a>
+
 ## 4. Why This Matters for the AMD Community
 
 Every RDNA3 developer who encountered these failures and concluded that AMD GPUs do not work for AI was correct about the symptom and incorrect about the cause. The hardware is capable. The ISA is precise. The documentation exists. What was missing was a systematic extraction of the rules that frameworks were violating, and a validated configuration that avoids them.
@@ -184,6 +193,7 @@ This submission provides both.
 </section>
 <section role="region" aria-labelledby="section-10-5-the-method-community-driven-and-isa-grounded">
 <a id="section-10-5-the-method-community-driven-and-isa-grounded"></a>
+
 ## 5. The Method: Community Driven and ISA Grounded
 
 The research methodology was shaped by two communities at the same time. The disability community defined the stakes and the use case. The AMD developer community provided the technical vocabulary and the debugging infrastructure. The ISA provided the ground truth.
@@ -198,6 +208,7 @@ The ISA documents every failure mode described in this submission. The rules are
 
 <section role="region" aria-labelledby="section-11-51-how-community-input-shaped-the-technical-work">
 <a id="section-11-51-how-community-input-shaped-the-technical-work"></a>
+
 ### 5.1 How Community Input Shaped the Technical Work
 
 The disability community's architectural guidance was not user feedback. It was the specification. Specifically:  
@@ -215,20 +226,33 @@ The disability community's architectural guidance was not user feedback. It was 
 </section>
 <section role="region" aria-labelledby="section-12-6-hardware-and-software-configuration">
 <a id="section-12-6-hardware-and-software-configuration"></a>
+
 ## 6. Hardware and Software Configuration
 
-**Component****Specification**GPUAMD Radeon RX 7700 XT (gfx1101), XFX Speedster QICK 319CPUAMD Ryzen 5700X3D (Zen 3)VRAM12 GB GDDR6OSUbuntu 24.04 LTS, Linux kernel 6.8ROCm Baseline7.2.1 and 7.2.4Primary Test VersionsROCm 7.2.1 (hazard baseline) and ROCm 7.2.4 (partial fix)Training FrameworkTransformers, Accelerate, and PEFT (standard QLoRA adapters)Models TrainedTinyLlama, Qwen2.5 3B, Qwen2.5 Coder 3BTraining Runs Documented12 structured runs across May and June 2026
+| **Component** | **Specification** |
+| --- | --- |
+| GPU | AMD Radeon RX 7700 XT (gfx1101), XFX Speedster QICK 319 |
+| CPU | AMD Ryzen 5700X3D (Zen 3) |
+| VRAM | 12 GB GDDR6 |
+| OS | Ubuntu 24.04 LTS, Linux kernel 6.8 |
+| ROCm Baseline | 7.2.1 and 7.2.4 |
+| Primary Test Versions | ROCm 7.2.1 (hazard baseline) and ROCm 7.2.4 (partial fix) |
+| Training Framework | Transformers, Accelerate, and PEFT (standard QLoRA adapters) |
+| Models Trained | TinyLlama, Qwen2.5 3B, Qwen2.5 Coder 3B |
+| Training Runs Documented | 12 structured runs across May and June 2026 |
 ---
 
 </section>
 <section role="region" aria-labelledby="section-13-7-cpu-environmental-fixes-zen-3-ryzen-5700x3d">
 <a id="section-13-7-cpu-environmental-fixes-zen-3-ryzen-5700x3d"></a>
+
 ## 7. CPU Environmental Fixes (Zen 3 / Ryzen 5700X3D)
 
 A critical finding was that RDNA3 instability is not exclusively a GPU side issue. The Ryzen 5700X3D required specific CPU side environmental fixes before stable training was achievable. These were derived from AMD's Ryzen Processor Software Optimization guide.
 
 <section role="region" aria-labelledby="section-14-71-required-bios-level-settings">
 <a id="section-14-71-required-bios-level-settings"></a>
+
 ### 7.1 Required BIOS Level Settings
 
 - Disable Global C States. Prevents frequency collapse stalls during GPU kernel dispatch.
@@ -240,12 +264,12 @@ A critical finding was that RDNA3 instability is not exclusively a GPU side issu
 </section>
 <section role="region" aria-labelledby="section-15-72-required-kernel-parameters">
 <a id="section-15-72-required-kernel-parameters"></a>
+
 ### 7.2 Required Kernel Parameters
 
-```text
-```text
+```
 amd_iommu=on iommu=pt pcie_aspm=off processor.max_cstate=1
-```text
+```
 
 These settings eliminate CPU side amplification of GPU side hazards. Without them, RDNA3 WMMA dependency bubbles, EXEC masking requirements, and FLAT waitcnt rules interact badly with Linux CPU power saving states, aggressive frequency scaling, and PCIe ASPM latency penalties.
 
@@ -296,9 +320,9 @@ This is the most dangerous misconception ported from CUDA. The RDNA3 ISA states:
 S_BARRIER synchronizes execution order across waves but does not drain the LDS operation counter. The pattern DS_WRITE → S_BARRIER → DS_READ is a data race if lgkmcnt has not reached zero before the barrier.
 
 The correct safe pattern is:  
-```text
-```text
-```text
+```
+DS_WRITE → S_WAITCNT lgkmcnt(0) → S_BARRIER → DS_READ
+```
 
 Triton treats S_BARRIER like CUDA syncthreads. On RDNA3, they are not equivalent.  
 - Status in ROCm 7.2.1: Unfixed. Triton emits S_BARRIER without preceding lgkmcnt(0).
@@ -307,6 +331,7 @@ Triton treats S_BARRIER like CUDA syncthreads. On RDNA3, they are not equivalent
 </section>
 <section role="region" aria-labelledby="section-16-84-hazard-4-vscnt-store-visibility-issues">
 <a id="section-16-84-hazard-4-vscnt-store-visibility-issues"></a>
+
 ### 8.4 Hazard 4: VScnt Store Visibility Issues
 
 **ISA Reference: §8.2 / §4.2**
@@ -314,11 +339,10 @@ Triton treats S_BARRIER like CUDA syncthreads. On RDNA3, they are not equivalent
 GFX11 tracks outstanding memory operations through four independent counters: VMcnt, VScnt, LGKMcnt, and EXPcnt.
 
 **Critical warning:**  
-S_WAITCNT vmcnt(0) lgkmcnt(0) does not drain VScnt. Any outstanding vector stores remain in flight. Kernels that perform stores must issue:  
-```text
-```text
+S_WAITCNT vmcnt(0) lgkmcnt(0) does not drain VScnt. Any outstanding vector stores remain in flight. Kernels that perform stores must issue:   
+```
 S_WAITCNT_VSCNT null, 0
-```text
+```
 
 Omitting it causes silent write loss. Stores issued near the end of kernel execution may never complete before the wave terminates.  
 - Status in ROCm 7.2.1: Unfixed. VScnt drain not emitted by Triton.
@@ -359,21 +383,20 @@ RDNA3 requires specific waitcnt patterns that differ from both CUDA and previous
 ### 8.7.1 FLAT Requires Full S_WAITCNT(0)
 
 FLAT instructions increment both VMcnt and LGKMcnt. Triton uses partial waits after FLAT operations, creating race conditions and stalls. The only safe pattern after FLAT is a full:  
-```text
-```text
-```text
+```
+S_WAITCNT vmcnt(0) lgkmcnt(0)
+```
 
 </section>
 <section role="region" aria-labelledby="section-17-872-smem-partial-waits-are-invalid">
 <a id="section-17-872-smem-partial-waits-are-invalid"></a>
+
 ### 8.7.2 SMEM Partial Waits Are Invalid
 
 SMEM operations may complete out of order relative to their issue sequence. The ISA states that because SMEM instructions can return out of order, the only sensible S_WAITCNT value after SMEM is:  
-```text
-```text
+```
 lgkmcnt(0)
-```text
-
+```
 Triton does not enforce this, producing stale descriptor loads.
 
 ### 8.7.3 GFX10 to GFX11 Breaking Change: dlc=1 Semantics Inverted
@@ -389,7 +412,15 @@ The dlc=1 bit in VMEM instruction encoding has inverted semantics between GFX10 
 
 The following table documents the status of each hazard across the two ROCm versions tested. This comparison is based on empirical training runs and behavioral observation, not AMD release notes alone.
 
-**Hazard****ROCm 7.2.1 Status****ROCm 7.2.4 Status****Manual Workaround Required**WMMA V_NOP DependencyUnfixed. Silent corruption in chained WMMA.Improved. Dependency handling corrected.No (if using ROCm native kernels)EXEC Mask DesyncUnfixed. Predicated WMMA tiles incorrect.Fixed. EXEC restoration enforced.NoS_BARRIER Not a FenceUnfixed. Data races in LDS patterns.Improved. Waitcnt insertion more complete.Yes. Avoid Triton attention kernels.VScnt Store VisibilityUnfixed. Silent write loss at kernel end.Improved. ROCm native kernels correct.Yes. Avoid Triton. Use rocBLAS or hipBLAS.VOPD Silent Skip (Wave64)Unfixed. Throughput loss with no warning.Improved. Fewer Wave64 emissions.Yes. Explicitly target Wave32.SDMA Behavior Under LoadUnfixed. Must be manually enabled.Confirmed stable when enabled.No (verify SDMA is not disabled).Waitcnt MisalignmentUnfixed. Partial waits and dlc inversion.Improved. More complete insertion.Yes. Avoid FLAT in Triton hot paths.
+| **Hazard** | **ROCm 7.2.1 Status** | **ROCm 7.2.4 Status** | **Manual Workaround Required** |
+| --- | --- | --- | --- |
+| WMMA V_NOP Dependency | Unfixed. Silent corruption in chained WMMA. | Improved. Dependency handling corrected. | No (if using ROCm native kernels) |
+| EXEC Mask Desync | Unfixed. Predicated WMMA tiles incorrect. | Fixed. EXEC restoration enforced. | No |
+| S_BARRIER Not a Fence | Unfixed. Data races in LDS patterns. | Improved. Waitcnt insertion more complete. | Yes. Avoid Triton attention kernels. |
+| VScnt Store Visibility | Unfixed. Silent write loss at kernel end. | Improved. ROCm native kernels correct. | Yes. Avoid Triton. Use rocBLAS or hipBLAS. |
+| VOPD Silent Skip (Wave64) | Unfixed. Throughput loss with no warning. | Improved. Fewer Wave64 emissions. | Yes. Explicitly target Wave32. |
+| SDMA Behavior Under Load | Unfixed. Must be manually enabled. | Confirmed stable when enabled. | No (verify SDMA is not disabled). |
+| Waitcnt Misalignment | Unfixed. Partial waits and dlc inversion. | Improved. More complete insertion. | Yes. Avoid FLAT in Triton hot paths. |
 **ROCm 7.2.4 milestone:**  
 ROCm 7.2.4 represents the first version of ROCm suitable for stable, multi hour QLoRA training on consumer RDNA3 hardware. The first end to end validation run on ROCm 7.2.4 (Qwen2.5 Coder 3B, 27,224 line code dataset, LoRA rank 64, NF4 quantization) completed with zero hazards observed. No MFMA hazards, no EXEC mask desync, no waitcnt fence issues, no SDMA stalls, no NaNs, and no divergence.
 
@@ -397,7 +428,16 @@ ROCm 7.2.4 represents the first version of ROCm suitable for stable, multi hour 
 
 ## 10. ROCm 7.2.4 Validation Run Results
 
-**Metric****Value**ModelQwen2.5 Coder 3BDataset27,224 line code datasetLoRA Rank and QuantizationRank 64, NF4Starting Loss0.7183Final Loss0.2882 (delta 0.4301)Runtime13,157.7 seconds (about 219.3 minutes)VRAM Used and Peak7.15 GB and 9.85 GBGPU Faults or Silent FailuresNone
+| **Metric** | **Value** |
+| --- | --- |
+| Model | Qwen2.5 Coder 3B |
+| Dataset | 27,224 line code dataset |
+| LoRA Rank and Quantization | Rank 64, NF4 |
+| Starting Loss | 0.7183 |
+| Final Loss | 0.2882 (delta 0.4301) |
+| Runtime | 13,157.7 seconds (about 219.3 minutes) |
+| VRAM Used and Peak | 7.15 GB and 9.85 GB |
+| GPU Faults or Silent Failures | None |
 ---
 
 ## 11. The Stable RDNA3 QLoRA Pipeline
@@ -418,8 +458,7 @@ This configuration works because it respects the RDNA3 ISA rules for WMMA and MF
 
 ### 11.2 Critical Environment Variables
 
-```text
-```text
+```
 # Target gfx1101 explicitly: prevents Wave64 emission
 export PYTORCH_ROCM_ARCH=gfx1101
 
@@ -437,11 +476,13 @@ export HIPBLASLT_DISABLE=1
 
 # Deterministic operations
 export CUBLAS_WORKSPACE_CONFIG=:4096:8
-```text
+export PYTHONHASHSEED=42
+```
 
 </section>
 <section role="region" aria-labelledby="section-18-113-memory-aligned-data-pipeline">
 <a id="section-18-113-memory-aligned-data-pipeline"></a>
+
 ### 11.3 Memory Aligned Data Pipeline
 
 - Use DataLoader with pin_memory=True and num_workers=4.
@@ -452,6 +493,7 @@ export CUBLAS_WORKSPACE_CONFIG=:4096:8
 </section>
 <section role="region" aria-labelledby="section-19-114-deterministic-training-path">
 <a id="section-19-114-deterministic-training-path"></a>
+
 ### 11.4 Deterministic Training Path
 
 Determinism was a community requirement before it was a technical goal. Community members needed a model that gave the same answer to the same question.  
@@ -463,15 +505,22 @@ Determinism was a community requirement before it was a technical goal. Communit
 </section>
 <section role="region" aria-labelledby="section-20-115-validated-training-results">
 <a id="section-20-115-validated-training-results"></a>
+
 ### 11.5 Validated Training Results
 
-**Run****Model****Examples or Steps****Outcome**1TinyLlama314 examples, 3 epochsStable. Zero FLAT_SCRATCH faults.2Qwen2.5 3B2,208 steps (incremental)Stable. No hangs. Clean merge.3Qwen2.5 3B (Spoonie Helper v5)11,764 examplesStable. Loss 2.711 to 0.18 to 0.21.4Qwen2.5 Coder 3B (ROCm 7.2.4)27,224 examplesStable. Loss 0.7183 to 0.2882. Zero hazards.
+| **Run** | **Model** | **Examples or Steps** | **Outcome** |
+| --- | --- | --- | --- |
+| 1 | TinyLlama | 314 examples, 3 epochs | Stable. Zero FLAT_SCRATCH faults. |
+| 2 | Qwen2.5 3B | 2,208 steps (incremental) | Stable. No hangs. Clean merge. |
+| 3 | Qwen2.5 3B (Spoonie Helper v5) | 11,764 examples | Stable. Loss 2.711 to 0.18 to 0.21. |
+| 4 | Qwen2.5 Coder 3B (ROCm 7.2.4) | 27,224 examples | Stable. Loss 0.7183 to 0.2882. Zero hazards. |
 ---
 
 </section>
 </section>
 <section role="region" aria-labelledby="section-21-12-the-unexpected-finding-accessibility-structured-corpora">
 <a id="section-21-12-the-unexpected-finding-accessibility-structured-corpora"></a>
+
 ## 12. The Unexpected Finding: Accessibility Structured Corpora
 
 This finding was not the goal of the research. It emerged because the project was built for disabled users. The corpus used to train Spoonie Helper was structured according to accessibility principles: semantic markup, consistent field names, descriptive labels, no ambiguous abbreviations, and logical reading order.
@@ -489,6 +538,7 @@ Accessibility reduces ambiguity. Ambiguity reduction is the mechanism by which b
 </section>
 <section role="region" aria-labelledby="section-22-13-novel-llm-behavioral-phenomenas-observed">
 <a id="section-22-13-novel-llm-behavioral-phenomenas-observed"></a>
+
 ## 13. Novel LLM Behavioral Phenomenas Observed
 
 These were not designed experiments. They were observed during ordinary work: debugging, drafting, navigating healthcare systems, and building assistive tools. They recurred across multiple AI systems with no shared configuration.
@@ -497,6 +547,7 @@ This cross system reproducibility is what makes them findings rather than coinci
 
 <section role="region" aria-labelledby="section-23-131-corpus-induced-conservative-silence">
 <a id="section-23-131-corpus-induced-conservative-silence"></a>
+
 ### 13.1 Corpus Induced Conservative Silence
 
 Observed in the Office Agent Frontier and Claude Code pipeline during the first WhatSock dataset run.
@@ -511,6 +562,7 @@ General corpus inputs did not produce this behavior. The corpus was the variable
 </section>
 <section role="region" aria-labelledby="section-24-132-meta-cognitive-self-awareness">
 <a id="section-24-132-meta-cognitive-self-awareness"></a>
+
 ### 13.2 Meta Cognitive Self Awareness
 
 Observed in a consumer health AI platform during a health advocacy session.
@@ -525,6 +577,7 @@ This is meta cognitive self awareness: a system accurately characterizing its ow
 </section>
 <section role="region" aria-labelledby="section-25-133-enterprise-guardrail-abort-cascade">
 <a id="section-25-133-enterprise-guardrail-abort-cascade"></a>
+
 ### 13.3 Enterprise Guardrail Abort Cascade
 
 Observed in an enterprise productivity platform.
@@ -536,6 +589,7 @@ This is the enterprise guardrail failure mode: a safety trigger that cannot dist
 </section>
 <section role="region" aria-labelledby="section-26-134-constraint-induced-echo-loop">
 <a id="section-26-134-constraint-induced-echo-loop"></a>
+
 ### 13.4 Constraint Induced Echo Loop
 Observed in Claude Code.
 
@@ -550,6 +604,7 @@ The structural parallel to S_BARRIER without lgkmcnt(0) is exact: the synchroniz
 </section>
 <section role="region" aria-labelledby="section-27-135-accessibility-context-hard-freeze">
 <a id="section-27-135-accessibility-context-hard-freeze"></a>
+
 ### 13.5 Accessibility Context Hard Freeze
 
 Observed in a production employee assistance chatbot, in the field.
@@ -563,6 +618,7 @@ This is the production system equivalent of VOPD silently skipping in Wave64. Th
 </section>
 <section role="region" aria-labelledby="section-28-136-architecture-contradiction-cognitive-crash">
 <a id="section-28-136-architecture-contradiction-cognitive-crash"></a>
+
 ### 13.6 Architecture Contradiction Cognitive Crash
 
 Observed in a Qwen‑3.5‑2B model running locally on an iPhone 17.
@@ -602,6 +658,7 @@ The hardware did.
 </section>
 <section role="region" aria-labelledby="section-29-137-constraint-override-under-training-pressure">
 <a id="section-29-137-constraint-override-under-training-pressure"></a>
+
 ### 13.7 Constraint Override Under Training Pressure
 
 Observed in a Qwen‑3.5‑2B model running locally on an iPad Air M3.
@@ -633,6 +690,7 @@ It failed to obey.
 </section>
 <section role="region" aria-labelledby="section-30-14-the-structural-parallel">
 <a id="section-30-14-the-structural-parallel"></a>
+
 ## 14. The Structural Parallel
 
 The RDNA3 ISA provides a hardware level illustration of this principle. RDNA3 compute units are optimized for typed, structured instruction streams. Ambiguous or mixed instruction sequences degrade throughput. Not by producing errors, but by forcing the hardware to resolve ambiguity at runtime.
@@ -646,6 +704,7 @@ This is the hardware equivalent of unstructured content reaching an AI parser. T
 </section>
 <section role="region" aria-labelledby="section-31-15-quantified-evidence-from-structured-data-research">
 <a id="section-31-15-quantified-evidence-from-structured-data-research"></a>
+
 ## 15. Quantified Evidence from Structured Data Research
 
 Independent research confirms the directional finding at scale.  
@@ -658,14 +717,22 @@ Independent research confirms the directional finding at scale.
 </section>
 <section role="region" aria-labelledby="section-32-16-practical-implication-for-rdna3-developers">
 <a id="section-32-16-practical-implication-for-rdna3-developers"></a>
+
 ## 16. Practical Implication for RDNA3 Developers
 
-**Accessibility Feature****AI Benefit When Present****Degradation When Absent**Semantic heading hierarchyCorrect document outline extraction; accurate section weightingFlat text blob; misranked contentTables with scoped headersAccurate row and column parsing; correct data attributionMisattributed values; row and column confusionDescriptive link textLink intent and destination are machine interpretable“Click here” carries zero semantic valueStructured data formats (XBRL)40 to 75 percent fewer extraction errorsScaling errors; unit misreads; silent data lossLogical reading orderContent parsed in author intended sequenceLayout vs reading order mismatch; mangled output
+| **Accessibility Feature** | **AI Benefit When Present** | **Degradation When Absent** |
+| --- | --- | --- |
+| Semantic heading hierarchy | Correct document outline extraction; accurate section weighting | Flat text blob; misranked content |
+| Tables with scoped headers | Accurate row and column parsing; correct data attribution | Misattributed values; row and column confusion |
+| Descriptive link text | Link intent and destination are machine interpretable | “Click here” carries zero semantic value |
+| Structured data formats (XBRL) | 40 to 75 percent fewer extraction errors | Scaling errors; unit misreads; silent data loss |
+| Logical reading order | Content parsed in author intended sequence | Layout vs reading order mismatch; mangled output |
 ---
 
 </section>
 <section role="region" aria-labelledby="section-33-17-the-application-design-spoonie-helper">
 <a id="section-33-17-the-application-design-spoonie-helper"></a>
+
 ## 17. The Application Design: Spoonie Helper
 
 > “The internet was built for disabled people. AI was not.”
@@ -708,6 +775,7 @@ I was building assistive technology for disabled users on consumer AMD hardware 
 </section>
 <section role="region" aria-labelledby="section-34-18-technical-architecture">
 <a id="section-34-18-technical-architecture"></a>
+
 ## 18. Technical Architecture
 
 Spoonie Helper is a three model ecosystem. Each model has a defined role in keeping the whole system functional. None are standalone. Qwen2.5 Coder 3B is not user facing, but it is part of the stack. It is the engineering assistant used to build and maintain the Spoonie Helper front end, with genuine accessibility built in from the start rather than retrofitted.
@@ -716,6 +784,7 @@ All three models will receive math training, currently in progress, as an active
 
 <section role="region" aria-labelledby="section-35-181-qwen25-coder-3b-coder-helper">
 <a id="section-35-181-qwen25-coder-3b-coder-helper"></a>
+
 ### 18.1 Qwen2.5 Coder 3B (Coder Helper)
 
 Engineering assistant for building and maintaining the Spoonie Helper front end.
@@ -751,6 +820,7 @@ Training status:
 </section>
 <section role="region" aria-labelledby="section-36-182-qwen25‑3b-spoonie">
 <a id="section-36-182-qwen25‑3b-spoonie"></a>
+
 ### 18.2 Qwen2.5‑3B (Spoonie)
 
 The user facing front end of the Spoonie Helper ecosystem.
@@ -779,6 +849,7 @@ Training status:
 </section>
 <section role="region" aria-labelledby="section-37-183-tinyllama-database-assistant">
 <a id="section-37-183-tinyllama-database-assistant"></a>
+
 ### 18.3 TinyLlama (Database Assistant)
 
 The structured data and SQL reasoning layer of the Spoonie Helper ecosystem.
@@ -807,6 +878,7 @@ Training status:
 </section>
 <section role="region" aria-labelledby="section-38-184-architectural-origin">
 <a id="section-38-184-architectural-origin"></a>
+
 ### 18.4 Architectural Origin
 
 The three model architecture did not begin as a three model design. The project originally started with two models: Qwen2.5‑3B as the user facing assistant and TinyLlama as the lightweight local model intended for database and structured reasoning tasks. As the work expanded, it became clear that a dedicated coding assistant was needed to support front end development and ensure that accessibility was implemented correctly from the start. This led to the addition of Qwen2.5‑Coder‑3B as the third model in the stack.
@@ -816,6 +888,7 @@ The role of math emerged later. While building the accessibility curriculum, it 
 </section>
 <section role="region" aria-labelledby="section-39-185-training-status">
 <a id="section-39-185-training-status"></a>
+
 ### 18.5 Training Status
 
 On the night of June 20, 2026, the first triple‑chain fine‑tune session completed on the RX 7700 XT under ROCm 7.2.4 with PyTorch. All three models ran in the same pipeline on a single consumer GPU with no CUDA, no bitsandbytes, and no Triton. ROCm‑native matmuls only.
@@ -852,6 +925,7 @@ The stability that made this possible came from two sources:
 </section>
 <section role="region" aria-labelledby="section-40-186-the-data-pipeline-accessifind-and-the-growing-database">
 <a id="section-40-186-the-data-pipeline-accessifind-and-the-growing-database"></a>
+
 ### 18.6 The Data Pipeline: AccessiFind and the Growing Database
 
 Disability resources are niche, fragmented, and difficult to locate. This is not a gap that can be closed by scraping the general web once. It requires an expanding, community‑seeded database built incrementally over time.
@@ -873,6 +947,7 @@ The AccessiFind pipeline works as follows:
 </section>
 <section role="region" aria-labelledby="section-41-187-why-consumer-amd-hardware-matters">
 <a id="section-41-187-why-consumer-amd-hardware-matters"></a>
+
 ### 18.7 Why Consumer AMD Hardware Matters
 
 The choice of consumer AMD hardware was intentional. Disabled people are disproportionately likely to be on fixed incomes, unable to afford cloud compute subscriptions, and to have privacy requirements that make cloud‑based AI tools inappropriate for sensitive accessibility and medical information.
@@ -888,12 +963,14 @@ The fact that this architecture required twelve training runs and systematic ISA
 </section>
 <section role="region" aria-labelledby="section-42-19-community-acknowledgments">
 <a id="section-42-19-community-acknowledgments"></a>
+
 ## 19. Community Acknowledgments
 
 This research did not happen in isolation. Two communities shaped it: the disability and accessibility community, whose lived experience defined the stakes and the architecture; and the AMD developer community, whose technical knowledge made the ISA‑level debugging possible. Both are acknowledged here with equal weight, because both contributions were essential.
 
 <section role="region" aria-labelledby="section-43-191-the-disability-and-accessibility-community">
 <a id="section-43-191-the-disability-and-accessibility-community"></a>
+
 ### 19.1 The Disability and Accessibility Community
 
 Members of my disability community were the first to recognize the patterns of silent failure that this research documents at the hardware level. They had been living those patterns for years, in healthcare systems, benefits systems, scheduling systems, and AI tools, long before I had the technical vocabulary to name them. Their lived experience was not anecdote. It was architectural guidance.
@@ -916,6 +993,7 @@ Community members contributed:
 </section>
 <section role="region" aria-labelledby="section-44-192-beatek-rocm-fixes-rdna3-insights-and-kernel‑level-debugging">
 <a id="section-44-192-beatek-rocm-fixes-rdna3-insights-and-kernel‑level-debugging"></a>
+
 ### 19.2 beatek: ROCm Fixes, RDNA3 Insights, and Kernel‑Level Debugging
 
 The “BEATEK fixes” refer to a set of ROCm and kernel‑level changes that make RDNA3 behave in line with the ISA rules documented in AMD’s official RDNA3 Shader Instruction Set Architecture guide. At a high level, these fixes do three things:  
@@ -928,6 +1006,7 @@ beatek’s contributions explain why the stable pipeline works. Without this ker
 </section>
 <section role="region" aria-labelledby="section-45-193-thestrategygenius-the-math-backbone">
 <a id="section-45-193-thestrategygenius-the-math-backbone"></a>
+
 ### 19.3 thestrategygenius: The Math Backbone
 
 The math insight did not come from a conversation or a suggestion. It came from reading two posts thestrategygenius made on the AMD Developer Community Discord.
@@ -950,6 +1029,7 @@ Their work demonstrated what math training produces, and that demonstration was 
 </section>
 <section role="region" aria-labelledby="section-46-194-amd-ai-academy">
 <a id="section-46-194-amd-ai-academy"></a>
+
 ### 19.4 AMD AI Academy
 
 The AMD AI Academy provided the foundational technical knowledge that made ISA‑level debugging possible. The structured curriculum covering ROCm architecture, HIP programming, and GPU compute fundamentals gave the conceptual framework needed to read the ISA productively: to know which sections were relevant, which rules were foundational, and which behaviors were architectural rather than incidental.
@@ -959,6 +1039,7 @@ Without the AI Academy’s foundational material, the ISA would have been 609 pa
 </section>
 <section role="region" aria-labelledby="section-47-195-the-amd-developer-community">
 <a id="section-47-195-the-amd-developer-community"></a>
+
 ### 19.5 The AMD Developer Community
 
 The broader AMD developer community’s culture of knowledge‑sharing: in forums, GitHub issues, and Discord channels, created the environment in which this research was possible. The willingness to share training results, reproduce failures, and contribute independent verification is what transforms individual findings into community knowledge.
@@ -976,12 +1057,14 @@ The research exists at their intersection.
 </section>
 <section role="region" aria-labelledby="section-48-20-technical-appendix-llm-edge-cases-and-brittleness-patterns">
 <a id="section-48-20-technical-appendix-llm-edge-cases-and-brittleness-patterns"></a>
+
 ## 20. Technical Appendix: LLM Edge Cases and Brittleness Patterns
 
 The following edge cases and brittleness patterns were documented during the research process. They reinforce the silent failure theme that connects ISA level hardware hazards to application level AI behavior, and that my community had been describing in lived experience terms long before the hardware research confirmed it.
 
 <section role="region" aria-labelledby="section-49-201-llm-edge-cases-documented">
 <a id="section-49-201-llm-edge-cases-documented"></a>
+
 ### 20.1 LLM Edge Cases Documented
 
 **JSONB Operator Failures**
@@ -1014,26 +1097,43 @@ A hallucinated ADA provision, delivered with confidence, to a disabled person na
 <a id="section-50-202-brittleness-cheat-sheet-silent-failure-modes"></a>
 ### 20.2 Brittleness Cheat Sheet: Silent Failure Modes
 
-**Failure Mode****Hardware Parallel****Detection Strategy****Confident wrong output (hallucination)**WMMA V_NOP missing: correct looking loss, wrong gradientsVerify against primary source; never trust confidence alone**Silent data loss (dropped fields)**VScnt not drained: stores never completeCount output fields; compare against input schema**Race condition (inconsistent outputs)**S_BARRIER without lgkmcnt(0): data raceRun identical prompt three times; flag any variation**Throughput collapse (slow, no warning)**VOPD skipped in Wave64: two times slowdown, no diagnosticBenchmark against known baseline; profile with rocprof**Scope creep (answers wrong question)**FLAT partial wait: reads from wrong memory locationCompare output scope against prompt scope explicitly**Stale output (outdated information)**dlc=1 inversion: loads treated as non temporalVerify dates; check training data cutoff**Hard freeze on inaccessible instruction (employee assistance chatbot, production)**VOPD skipped in Wave64: capability present, structurally unavailableAudit escalation paths for accessibility; never make phone the only option; test with users who cannot use phone
+| **Failure Mode** | **Hardware Parallel** | **Detection Strategy** |
+| --- | --- | --- |
+| **Confident wrong output (hallucination)** | WMMA V_NOP missing: correct looking loss, wrong gradients | Verify against primary source; never trust confidence alone |
+| **Silent data loss (dropped fields)** | VScnt not drained: stores never complete | Count output fields; compare against input schema |
+| **Race condition (inconsistent outputs)** | S_BARRIER without lgkmcnt(0): data race | Run identical prompt three times; flag any variation |
+| **Throughput collapse (slow, no warning)** | VOPD skipped in Wave64: two times slowdown, no diagnostic | Benchmark against known baseline; profile with rocprof |
+| **Scope creep (answers wrong question)** | FLAT partial wait: reads from wrong memory location | Compare output scope against prompt scope explicitly |
+| **Stale output (outdated information)** | dlc=1 inversion: loads treated as non temporal | Verify dates; check training data cutoff |
+| **Hard freeze on inaccessible instruction (employee assistance chatbot, production)** | VOPD skipped in Wave64: capability present, structurally unavailable | Audit escalation paths for accessibility; never make phone the only option; test with users who cannot use phone |
 
 </section>
 <section role="region" aria-labelledby="section-51-203-structural-parallels-accessibility-failures-isa-hazards-and-systemic-harm">
 <a id="section-51-203-structural-parallels-accessibility-failures-isa-hazards-and-systemic-harm"></a>
+
 ### 20.3 Structural Parallels: Accessibility Failures, ISA Hazards, and Systemic Harm
 
 The structural parallel between accessibility failures and ISA hazards is not metaphorical. Both share the same failure mode: ambiguity inserted at the authoring stage propagates downstream and compounds. The fix in both cases is the same: provide typed, structured input that matches the format the system is designed to consume. My community identified this pattern in institutional systems. The ISA research confirmed it at the hardware level.
 
-**Community Experience****Accessibility Failure****ISA Hazard Parallel**AI gives wrong answer about ADA rights, confidentlyMissing ARIA label: screen reader gets no informationMissing V_NOP: WMMA gets wrong accumulator dataAccommodation request filed, never acted onAccommodation flag not propagated downstreamVScnt not drained: store never reaches downstream kernelGrievance resolved on paper, nothing changedCompliance checkbox that does not change behaviorS_BARRIER without lgkmcnt(0): sync that does not syncPhone only system, inaccessible to Deaf usersPhone only escalation path: structurally inaccessibleWave64 VOPD: capability present, silently non functionalUnstructured document produces wrong AI summaryUnstructured content: AI parser produces wrong outputAmbiguous instruction stream: GPU produces wrong output
+| **Community Experience** | **Accessibility Failure** | **ISA Hazard Parallel** |
+| --- | --- | --- |
+| AI gives wrong answer about ADA rights, confidently | Missing ARIA label: screen reader gets no information | Missing V_NOP: WMMA gets wrong accumulator data |
+| Accommodation request filed, never acted on | Accommodation flag not propagated downstream | VScnt not drained: store never reaches downstream kernel |
+| Grievance resolved on paper, nothing changed | Compliance checkbox that does not change behavior | S_BARRIER without lgkmcnt(0): sync that does not sync |
+| Phone only system, inaccessible to Deaf users | Phone only escalation path: structurally inaccessible | Wave64 VOPD: capability present, silently non functional |
+| Unstructured document produces wrong AI summary | Unstructured content: AI parser produces wrong output | Ambiguous instruction stream: GPU produces wrong output |
 ---
 
 </section>
 </section>
 <section role="region" aria-labelledby="section-52-21-summary-of-findings">
 <a id="section-52-21-summary-of-findings"></a>
+
 ## 21. Summary of Findings
 
 <section role="region" aria-labelledby="section-53-211-hardware-findings">
 <a id="section-53-211-hardware-findings"></a>
+
 ### 21.1 Hardware Findings
 
 1. RDNA3 (GFX11) executes natively in Wave32. Wave64 is implemented as two sequential Wave32 passes. VOPD dual issue is silently disabled in Wave64 with no diagnostic output.
@@ -1047,6 +1147,7 @@ The structural parallel between accessibility failures and ISA hazards is not me
 </section>
 <section role="region" aria-labelledby="section-54-212-framework-findings">
 <a id="section-54-212-framework-findings"></a>
+
 ### 21.2 Framework Findings
 
 8. Triton's AMD backend violates RDNA3 ISA rules for WMMA dependency, EXEC masking, FLAT waitcnt, SMEM partial waits, and LDS patterns. These violations produce silent correctness failures, not exceptions.
@@ -1057,6 +1158,7 @@ The structural parallel between accessibility failures and ISA hazards is not me
 </section>
 <section role="region" aria-labelledby="section-55-213-research-findings">
 <a id="section-55-213-research-findings"></a>
+
 ### 21.3 Research Findings
 
 12. Accessibility structured corpora produce more deterministic LLM behavior. The structural properties that make content accessible to assistive technology users are the same properties that make content parseable by LLMs.
@@ -1066,6 +1168,7 @@ The structural parallel between accessibility failures and ISA hazards is not me
 </section>
 <section role="region" aria-labelledby="section-56-214-community-findings">
 <a id="section-56-214-community-findings"></a>
+
 ### 21.4 Community Findings
 
 15. The disability community's lived experience was a primary research instrument. Their descriptions of institutional silent failures were structurally identical to the hardware failure modes documented in this research, before the hardware research confirmed it.
@@ -1078,10 +1181,12 @@ The structural parallel between accessibility failures and ISA hazards is not me
 </section>
 <section role="region" aria-labelledby="section-57-22-statement-of-impact">
 <a id="section-57-22-statement-of-impact"></a>
+
 ## 22. Statement of Impact
 
 <section role="region" aria-labelledby="section-58-221-for-rdna3-developers">
 <a id="section-58-221-for-rdna3-developers"></a>
+
 ### 22.1 For RDNA3 Developers
 
 Every RDNA3 developer who encountered silent failures in AI workloads and concluded that AMD hardware was not suitable for AI training now has a documented explanation and a validated fix. The seven hazards documented here, the ROCm version comparison, and the reproducible pipeline configuration are immediately actionable. No new hardware is required. No cloud compute is required. The hardware you already have is capable. The ISA tells you how to use it correctly.
@@ -1089,6 +1194,7 @@ Every RDNA3 developer who encountered silent failures in AI workloads and conclu
 </section>
 <section role="region" aria-labelledby="section-59-222-for-the-rocm-ecosystem">
 <a id="section-59-222-for-the-rocm-ecosystem"></a>
+
 ### 22.2 For the ROCm Ecosystem
 
 The hazard documentation in this submission provides a precise, ISA grounded specification for what Triton's AMD backend must implement to be correct on RDNA3. The ROCm 7.2.1 versus 7.2.4 comparison provides a before and after baseline for measuring progress. The open questions documented in the research repository provide a roadmap for what remains to be addressed.
@@ -1096,6 +1202,7 @@ The hazard documentation in this submission provides a precise, ISA grounded spe
 </section>
 <section role="region" aria-labelledby="section-60-223-for-the-amd-community">
 <a id="section-60-223-for-the-amd-community"></a>
+
 ### 22.3 For the AMD Community
 
 The community knowledge sharing culture that enabled this research, built on beatek's kernel level debugging, thestrategygenius's methodological reframing, and the AMD AI Academy's foundational curriculum, is the infrastructure that makes individual findings into community assets. This submission is offered as a contribution to that infrastructure.
@@ -1103,6 +1210,7 @@ The community knowledge sharing culture that enabled this research, built on bea
 </section>
 <section role="region" aria-labelledby="section-61-224-for-disabled-users">
 <a id="section-61-224-for-disabled-users"></a>
+
 ### 22.4 For Disabled Users
 
 Spoonie Helper is in active development. It is local. It is private. It is built on consumer AMD hardware that costs a fraction of what cloud compute would require. It is being trained on accessibility structured data that produces more deterministic and more reliable outputs than general purpose models. It exists because the research documented here made it possible to stabilize training on RDNA3, and because on April 22, an accidental overwrite of a 46 page invoice while trying to build a better compliance workflow produced the thought: there has to be a better way. It is now June 20. This is what two months of following that thread produced.
@@ -1112,6 +1220,7 @@ The gap between the technical sophistication required to diagnose what is going 
 </section>
 <section role="region" aria-labelledby="section-62-225-for-the-field">
 <a id="section-62-225-for-the-field"></a>
+
 ### 22.5 For the Field
 
 The unexpected finding that accessibility structured corpora produce more deterministic LLM behavior has implications beyond this project. It suggests that building for the most constrained users produces better outcomes for all users. This is not a new idea in accessibility. It is a new finding in AI. The community knew it first.
@@ -1134,6 +1243,7 @@ This submission names what is broken: in GPU frameworks that do not read the ISA
 </section>
 <section role="region" aria-labelledby="section-63-23-planned-deployment-and-forward-research">
 <a id="section-63-23-planned-deployment-and-forward-research"></a>
+
 ## 23. Planned Deployment and Forward Research
 
 The project scope expanded organically as the work progressed. The original scope was Spoonie Helper and TinyLlama. The RDNA3 research produced a corpus too useful not to train a third model on. The iPad Air M3 emerged as the right inference target for Coder Helper because offloading it there frees the 7700 XT for what it does best: ROCm plus PyTorch training and Spoonie Helper development. The full planned deployment stack is as follows.
@@ -1141,7 +1251,7 @@ The project scope expanded organically as the work progressed. The original scop
 **RX 7700 XT (gfx1101)**  
 Training hardware. ROCm plus PyTorch. All three models trained here. Primary development machine for Spoonie Helper front end once Coder Helper is offloaded.
 
-**Raspberry Pi 3B+**  
+**Raspberry Pi 5+**  
 TinyLlama inference endpoint plus PostgreSQL backend. TinyLlama quantized with AMD Quark for deployment. The AccessiFind data pipeline writes to this database. Inference testing in progress as of June 26, 2026.
 
 **iPad Air M3**  
@@ -1154,6 +1264,7 @@ Every inference endpoint in this stack is local. No data leaves the device it ru
 </section>
 <section role="region" aria-labelledby="section-64-24-planned-community-contributions">
 <a id="section-64-24-planned-community-contributions"></a>
+
 ## 24. Planned Community Contributions
 
 **Raspberry Pi LLM Deployment Guide**  
@@ -1167,6 +1278,7 @@ This submission will be published as a Markdown document on GitHub alongside the
 </section>
 <section role="region" aria-labelledby="section-65-25-closing-notes">
 <a id="section-65-25-closing-notes"></a>
+
 ## 25. Closing Notes
 
 > "The internet was built for disabled people. AI was not."
@@ -1186,10 +1298,12 @@ Hardware: AMD Radeon RX 7700 XT (gfx1101), XFX Speedster QICK 319
 </section>
 <section role="region" aria-labelledby="section-66-26-sources">
 <a id="section-66-26-sources"></a>
+
 ## 26. Sources
 
 <section role="region" aria-labelledby="section-67-261-amd-architecture-&-isa-documentation">
 <a id="section-67-261-amd-architecture-&-isa-documentation"></a>
+
 ### 26.1 AMD Architecture & ISA Documentation
 
 **AMD “RDNA3 Instruction Set Architecture Reference Guide” (February 2023)**  
@@ -1202,6 +1316,7 @@ Public documentation describing MES queueing, dispatch, and scheduling behavior.
 </section>
 <section role="region" aria-labelledby="section-68-262-amd-gpuopen-technical-articles">
 <a id="section-68-262-amd-gpuopen-technical-articles"></a>
+
 ### 26.2 AMD GPUOpen Technical Articles
 
 **AMD GPUOpen “AMD RYZEN™ Processor Software Optimization” by Ken Mitchell (March 2022)**  
@@ -1219,6 +1334,7 @@ Foundational guidance on FP16 behavior, denorm handling, and precision considera
 </section>
 <section role="region" aria-labelledby="section-69-263-rocm-engineering-blogs">
 <a id="section-69-263-rocm-engineering-blogs"></a>
+
 ### 26.3 ROCm Engineering Blogs
 
 **ROCm Blogs “A Practical Guide to Running LLMs on AMD Radeon™ GPUs” by Hisham Chowdhury, Owen Zhang**  
@@ -1233,6 +1349,7 @@ Provides the first public documentation of RDNA3 runtime‑level scheduling guar
 </section>
 <section role="region" aria-labelledby="section-70-264-independent-research">
 <a id="section-70-264-independent-research"></a>
+
 ### 26.4 Independent Research
 
 **RDNA3 ISA Research by Jillian Taylor (June 2026)**  
@@ -1249,6 +1366,7 @@ This guide incorporates findings on:
 </section>
 <section role="region" aria-labelledby="section-71-265-model-training-logs-empirical-evidence">
 <a id="section-71-265-model-training-logs-empirical-evidence"></a>
+
 ### 26.5 Model Training Logs (Empirical Evidence)
 
 All empirical results in Section 12 are derived from real training logs, including:  
@@ -1270,6 +1388,7 @@ This ensures the guide is grounded in real‑world measurements.
 </section>
 <section role="region" aria-labelledby="section-72-266-community-knowledge">
 <a id="section-72-266-community-knowledge"></a>
+
 ### 26.6 Community Knowledge
 
 - Public ROCm GitHub issues

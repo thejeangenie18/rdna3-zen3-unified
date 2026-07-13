@@ -9,6 +9,7 @@ This research is ongoing. All findings are based on real workloads, but the data
 
 <section role="region" aria-labelledby="section-2-summary">
 <a id="section-2-summary"></a>
+
 ## Summary
 
 This document catalogs the RDNA3‑specific ISA rules that Triton‑generated kernels currently violate. These violations lead to:  
@@ -26,6 +27,7 @@ All citations and § references correspond to
 </section>
 <section role="region" aria-labelledby="section-3-rocm-724-update">
 <a id="section-3-rocm-724-update"></a>
+
 ## ROCm 7.2.4 Update
 
 ROCm 7.2.4 introduces kernel‑correctness updates that partially address several RDNA3 ISA‑level hazards documented in this report. Early testing indicates improvements in WMMA/MFMA dependency handling, EXEC mask restoration, FLAT/SMEM waitcnt insertion, LDS access patterns, and SDMA‑related coherency. Triton and FlashAttention backends have also been updated, with CK‑based kernels showing increased stability on RDNA3.
@@ -41,6 +43,8 @@ A full before/after comparison and updated training‑run logs will be added as 
 </section>
 <section role="region" aria-labelledby="section-4-table-of-contents">
 <a id="section-4-table-of-contents"></a>
+
+
 ## Table of Contents
 <nav role="navigation" aria-label="Table of contents">
 aria-label="Table of contents">
@@ -105,14 +109,33 @@ aria-label="Table of contents">
 </nav>
 <section role="region" aria-labelledby="section-5-legend-acronyms-plain‑english-meaning">
 <a id="section-5-legend-acronyms-plain‑english-meaning"></a>
+
 ## Legend (Acronyms + Plain‑English meaning)
 
-**Acronym****Plain‑English Meaning****What It Affects on RDNA3****wmma**Wave Matrix Multiply‑AccumulateTensor‑core‑style matmul ops; requires dependency bubbles and full EXEC mask; hazards if mis‑ordered**exec**Execution mask registerControls which lanes are active; WMMA overrides it; partial masks cause undefined behavior**wave32 / wave64**Number of lanes executing in lockstepDetermines VOPD availability, permute behavior, hazard patterns, and performance characteristics**vopd**Dual‑issue vector operationOnly functions in wave32; silently disabled in wave64, causing unexpected slowdowns**sgpr**Scalar general‑purpose registerRead/write aliasing hazards in wave64; can stall VALU pipelines**flat**Flat/global memory operationsIncrements both vmcnt + lgkmcnt; requires full `s_waitcnt(0)` to avoid stale reads or reordering**smem**Scalar memory operationsReturns out‑of‑order; only safe when `lgkmcnt(0)` is drained**lds**Local Data Share (shared memory)64‑bank architecture; row‑major tiles cause 32‑way bank conflicts; cross‑wave visibility requires barriers**s_waitcnt**Wait for memory operations to completeMust drain vmcnt/lgkmcnt correctly; missing waits cause nondeterministic behavior**vscnt**Vector store counterMust be drained for global store visibility across waves/kernels**s_barrier**Wave/barrier sync instructionSynchronizes waves but **not** memory; does *not* wait for counters**v_permlane**Lane permutation instructionOnly permutes within 32‑lane halves; cross‑half permutations require LDS**rocblas / hipblas**ROCm’s native matmul librariesRDNA3‑safe, correct, optimized kernels; enforce proper waits and ordering**triton**GPU kernel generator used by PyTorchEmits kernels assuming CUDA’s memory model; violates RDNA3 ISA rules unless patched**flashattention**Fused attention kernelTriton‑generated ops + fused kernels break on RDNA3 without CK backend and proper waits**quanto**ROCm‑safe 4‑bit quantization libraryUsed for QLoRA without bitsandbytes; avoids unsupported CUDA‑style kernels
+| **Acronym** | **Plain‑English Meaning** | **What It Affects on RDNA3** |  
+|--------|------------------------|---------------------------|
+| **wmma** | Wave Matrix Multiply‑Accumulate | Tensor‑core‑style matmul ops; requires dependency bubbles and full EXEC mask; hazards if mis‑ordered |
+| **exec** | Execution mask register | Controls which lanes are active; WMMA overrides it; partial masks cause undefined behavior |
+| **wave32 / wave64** | Number of lanes executing in lockstep | Determines VOPD availability, permute behavior, hazard patterns, and performance characteristics |
+| **vopd** | Dual‑issue vector operation | Only functions in wave32; silently disabled in wave64, causing unexpected slowdowns |
+| **sgpr** | Scalar general‑purpose register | Read/write aliasing hazards in wave64; can stall VALU pipelines |
+| **flat** | Flat/global memory operations | Increments both vmcnt + lgkmcnt; requires full `s_waitcnt(0)` to avoid stale reads or reordering |
+| **smem** | Scalar memory operations | Returns out‑of‑order; only safe when `lgkmcnt(0)` is drained |
+| **lds** | Local Data Share (shared memory) | 64‑bank architecture; row‑major tiles cause 32‑way bank conflicts; cross‑wave visibility requires barriers |
+| **s_waitcnt** | Wait for memory operations to complete | Must drain vmcnt/lgkmcnt correctly; missing waits cause nondeterministic behavior |
+| **vscnt** | Vector store counter | Must be drained for global store visibility across waves/kernels |
+| **s_barrier** | Wave/barrier sync instruction | Synchronizes waves but **not** memory; does *not* wait for counters |
+| **v_permlane** | Lane permutation instruction | Only permutes within 32‑lane halves; cross‑half permutations require LDS |
+| **rocblas / hipblas** | ROCm’s native matmul libraries | RDNA3‑safe, correct, optimized kernels; enforce proper waits and ordering |
+| **triton** | GPU kernel generator used by PyTorch | Emits kernels assuming CUDA’s memory model; violates RDNA3 ISA rules unless patched |
+| **flashattention** | Fused attention kernel | Triton‑generated ops + fused kernels break on RDNA3 without CK backend and proper waits |
+| **quanto** | ROCm‑safe 4‑bit quantization library | Used for QLoRA without bitsandbytes; avoids unsupported CUDA‑style kernels |
 ---
 
 </section>
 <section role="region" aria-labelledby="section-6-1-introduction">
 <a id="section-6-1-introduction"></a>
+
 ## 1. Introduction
 
 This document is a technical deep‑dive into the behavior of AMD’s RDNA3 architecture when running modern machine‑learning workloads—specifically QLoRA training, FlashAttention, Triton‑generated kernels, and mixed‑precision matmul operations.
@@ -138,6 +161,7 @@ This is a living document. As more data is collected—especially from longer Qw
 </section>
 <section role="region" aria-labelledby="section-7-2-background-&-motivation">
 <a id="section-7-2-background-&-motivation"></a>
+
 ## 2. Background & Motivation
 
 I began this research while attempting to run QLoRA training on an RDNA3 GPU (Radeon RX 7700 XT) using ROCm 7.2.1. What started as a simple “why is FlashAttention hanging?” investigation quickly revealed deeper architectural issues:  
@@ -170,17 +194,19 @@ As the project continues and as Qwen2.5‑3B undergoes longer training sessions,
 </section>
 <section role="region" aria-labelledby="section-8-3-rdna3-architectural-overview">
 <a id="section-8-3-rdna3-architectural-overview"></a>
+
 ## 3. RDNA3 Architectural Overview
 
 <section role="region" aria-labelledby="section-9-31-wmma-→-wmma-dependency-hazard-isa-§54">
 <a id="section-9-31-wmma-→-wmma-dependency-hazard-isa-§54"></a>
+
 ### 3.1 WMMA → WMMA Dependency Hazard (ISA §5.4)
 
-RDNA3 requires a bubble between dependent WMMA instructions:
-```text
-```text
+RDNA3 requires a bubble between dependent WMMA instructions:  
+```
 “Dependent WMMA instructions must be separated by at least one VALU or V_NOP.”
-```text
+```
+
 Triton does not insert this bubble, causing silent corruption in matmul and attention kernels.--
 
 ---
@@ -188,9 +214,10 @@ Triton does not insert this bubble, causing silent corruption in matmul and atte
 ### 3.2 WMMA Ignores EXEC Masking (ISA §5.4.3)
 
 RDNA3 forces EXEC = all‑ones for WMMA.
-```text
-```text
-```text
+```
+“WMMA instructions execute with EXEC forced to all active lanes.”
+```
+
 Triton uses predication for partial tiles → **incorrect results**.
 
 ---
@@ -198,17 +225,18 @@ Triton uses predication for partial tiles → **incorrect results**.
 </section>
 <section role="region" aria-labelledby="section-10-33-wave64-hazards-isa-§32">
 <a id="section-10-33-wave64-hazards-isa-§32"></a>
+
 ### 3.3 Wave64 Hazards (ISA §3.2)
 
 </section>
 <section role="region" aria-labelledby="section-11-33a-vopd-is-wave32‑only">
 <a id="section-11-33a-vopd-is-wave32‑only"></a>
+
 ### 3.3.a. VOPD is wave32‑only
 
-```text
-```text
+```
 “VOPD instructions silently no‑op in wave64 mode.”
-```text
+```
 
 Triton emits VOPD in wave64 → **lost instructions**.
 
@@ -216,9 +244,9 @@ Triton emits VOPD in wave64 → **lost instructions**.
 
 ### 3.3.b. SGPR read/write aliasing
 
-```text
-```text
-```text
+```
+“Wave64 VALU instructions that read and write the same SGPR produce undefined results.”
+```
 
 Triton emits such patterns → **non‑deterministic gradients**.
 
@@ -227,14 +255,14 @@ Triton emits such patterns → **non‑deterministic gradients**.
 </section>
 <section role="region" aria-labelledby="section-12-34-flat-requires-full-swaitcnt0-isa-§82">
 <a id="section-12-34-flat-requires-full-swaitcnt0-isa-§82"></a>
+
 ### 3.4 FLAT_ Requires Full s_waitcnt(0) (ISA §8.2)
 
 FLAT increments both VMcnt and LGKMcnt.
 
-```text
-```text
+```
 “FLAT instructions require a full waitcnt(0) before dependent operations.”
-```text
+```
 
 Triton uses partial waits → **race conditions and stalls**.
 
@@ -242,9 +270,9 @@ Triton uses partial waits → **race conditions and stalls**.
 
 ### 3.5 SMEM Partial Waits Are Invalid (ISA §8.2 Note)
 
-```python
-```python
-```python
+```
+“Because SMEM instructions can return out‑of‑order, the only sensible S_WAITCNT value after SMEM is lgkmcnt(0).”
+```
 
 Triton does not enforce this → **stale descriptor loads**.
 
@@ -253,14 +281,14 @@ Triton does not enforce this → **stale descriptor loads**.
 </section>
 <section role="region" aria-labelledby="section-13-36-lds-bank-conflicts-isa-§71">
 <a id="section-13-36-lds-bank-conflicts-isa-§71"></a>
+
 ### 3.6 LDS Bank Conflicts (ISA §7.1)
 
 LDS has 64 banks, 128‑byte periodicity.
 
-```text
-```text
+```
 “N‑way conflicts serialize to N cycles (wave32) or 2N cycles (wave64).”
-```text
+```
 
 Triton’s row‑major tiles cause **32‑way conflicts** → catastrophic slowdown.
 
@@ -268,9 +296,9 @@ Triton’s row‑major tiles cause **32‑way conflicts** → catastrophic slowd
 
 ### 3.7 S_BARRIER Is Not a Memory Fence (ISA §8.3)
 
-```text
-```text
-```text
+```
+“Barrier instructions do not wait for any counters to reach zero.”
+```
 
 Triton treats `S_BARRIER` like CUDA’s `__syncthreads()` → **data races**.
 
@@ -279,21 +307,23 @@ Triton treats `S_BARRIER` like CUDA’s `__syncthreads()` → **data races**.
 </section>
 <section role="region" aria-labelledby="section-14-38-vpermlane-only-operates-on-32-lanes-isa-§53">
 <a id="section-14-38-vpermlane-only-operates-on-32-lanes-isa-§53"></a>
+
 ### 3.8 V_PERMLANE Only Operates on 32 Lanes (ISA §5.3)
 
-```text
-```text
+```
 “Cross‑half permutes require LDS.”
-```text
+```
+
 Triton emits cross‑half permutes in wave64 → **incorrect attention masking**.
 
 ---
 
 ### 3.9 Store Visibility Requires VScnt Drain (ISA §8.2)
 
-```text
-```text
-```text
+```
+“S_WAITCNT does not drain VScnt.”
+```
+
 Triton does not emit `S_WAITCNT_VSCNT null, 0` → **stores not visible across kernels**.
 
 ---
@@ -301,6 +331,7 @@ Triton does not emit `S_WAITCNT_VSCNT null, 0` → **stores not visible across k
 </section>
 <section role="region" aria-labelledby="section-15-310-real‑world-symptoms-observed">
 <a id="section-15-310-real‑world-symptoms-observed"></a>
+
 ### 3.10 Real‑World Symptoms Observed
 
 - FlashAttention v2/v3 produces incorrect outputs
@@ -318,6 +349,7 @@ Triton does not emit `S_WAITCNT_VSCNT null, 0` → **stores not visible across k
 </section>
 <section role="region" aria-labelledby="section-16-4-known‑working-rdna3‑safe-path">
 <a id="section-16-4-known‑working-rdna3‑safe-path"></a>
+
 ### 4. Known‑Working RDNA3‑Safe Path
 
 A fully RDNA3‑safe QLoRA pipeline requires:  
@@ -336,6 +368,7 @@ For details on how the BEATEK/ROCm fixes enforce these rules in practice, see **
 </section>
 <section role="region" aria-labelledby="section-17-5-request">
 <a id="section-17-5-request"></a>
+
 ### 5. Request
 
 If Triton’s AMD backend is intended to support RDNA3, the above ISA rules must be implemented in codegen.  
@@ -347,6 +380,7 @@ If Triton is not intended to support RDNA3 at this time, documenting these limit
 </section>
 <section role="region" aria-labelledby="section-18-6-additional-rdna3-ml-kernel-hazards-unpublished-rules">
 <a id="section-18-6-additional-rdna3-ml-kernel-hazards-unpublished-rules"></a>
+
 ### 6. Additional RDNA3 ML Kernel Hazards (Unpublished Rules)
 
 The following hazards are **not documented in the RDNA3 ISA**, but consistently reproduce across Triton, custom kernels, and QLoRA workloads. These findings expand on the ISA‑cited issues above and explain several failure modes that cannot be attributed to Triton alone.
@@ -356,6 +390,7 @@ The following hazards are **not documented in the RDNA3 ISA**, but consistently 
 </section>
 <section role="region" aria-labelledby="section-19-61-wmma-mfma-ordering-hazards-related-to-isa-§77-§44">
 <a id="section-19-61-wmma-mfma-ordering-hazards-related-to-isa-§77-§44"></a>
+
 ### 6.1 WMMA / MFMA Ordering Hazards (Related to ISA §7.7, §4.4)
 
 Empirically observed:  
@@ -373,6 +408,7 @@ These behaviors are consistent with the MFMA class described in ISA §7.7, but t
 </section>
 <section role="region" aria-labelledby="section-20-62-exec-masking-hazards-related-to-isa-§36–37">
 <a id="section-20-62-exec-masking-hazards-related-to-isa-§36–37"></a>
+
 ### 6.2 EXEC Masking Hazards (Related to ISA §3.6–3.7)
 
 RDNA3’s EXEC register behaves differently than CDNA:  
@@ -388,6 +424,7 @@ ISA **§3.6–3.7** describes EXEC behavior, but does not document these WMMA‑
 </section>
 <section role="region" aria-labelledby="section-21-63-flat-global-memory-ordering-related-to-isa-§53-§44-§45">
 <a id="section-21-63-flat-global-memory-ordering-related-to-isa-§53-§44-§45"></a>
+
 ### 6.3 FLAT / GLOBAL Memory Ordering (Related to ISA §5.3, §4.4, §4.5)
 
 RDNA3 requires:  
@@ -402,6 +439,7 @@ ISA **§5.3** and **§4.4** describe FLAT semantics, but do not document the str
 </section>
 <section role="region" aria-labelledby="section-22-64-lds-bank-conflict-behavior-related-to-isa-§511">
 <a id="section-22-64-lds-bank-conflict-behavior-related-to-isa-§511"></a>
+
 ### 6.4 LDS Bank Conflict Behavior (Related to ISA §5.1.1)
 
 RDNA3 LDS has:  
@@ -421,6 +459,7 @@ ISA **§5.1.1** describes LDS banks but does not document the WMMA‑specific ha
 </section>
 <section role="region" aria-labelledby="section-23-65-sdma-interaction-with-compute-not-documented-in-isa">
 <a id="section-23-65-sdma-interaction-with-compute-not-documented-in-isa"></a>
+
 ### 6.5 SDMA Interaction With Compute (Not Documented in ISA)
 
 This is the most significant undocumented behavior observed.  
@@ -453,6 +492,7 @@ This appears to be an emergent architectural behavior unique to RDNA3.
 </section>
 <section role="region" aria-labelledby="section-24-66-summary-of-unpublished-hazards">
 <a id="section-24-66-summary-of-unpublished-hazards"></a>
+
 ### 6.6 Summary of Unpublished Hazards
 
 These additional hazards explain:  
@@ -468,6 +508,7 @@ These findings complement the ISA‑cited hazards in sections 1–12 and provide
 </section>
 <section role="region" aria-labelledby="section-25-67-beatek-rocm-rdna3-fixes-rdna3‑safe-path-in-practice">
 <a id="section-25-67-beatek-rocm-rdna3-fixes-rdna3‑safe-path-in-practice"></a>
+
 ### 6.7 BEATEK / ROCm RDNA3 Fixes (RDNA3‑Safe Path in Practice)
 
 The “BEATEK” fixes refer to a set of ROCm and kernel‑level changes that make RDNA3 behave in line with the ISA rules documented in AMD’s official RDNA3 Shader Instruction Set Architecture guide, and with the ROCm documentation for FlashAttention and Triton backends. 
@@ -490,6 +531,7 @@ For empirical confirmation of these behaviors, see **§14**. The dataset is stil
 </section>
 <section role="region" aria-labelledby="section-26-671-concrete-effects-of-the-beatek-fixes">
 <a id="section-26-671-concrete-effects-of-the-beatek-fixes"></a>
+
 ### 6.7.1 Concrete Effects of the BEATEK Fixes
 
 In practice, enabling the BEATEK/ROCm RDNA3‑safe configuration has the following observable effects on real workloads:
@@ -505,6 +547,7 @@ In practice, enabling the BEATEK/ROCm RDNA3‑safe configuration has the followi
 </section>
 <section role="region" aria-labelledby="section-27-672-how-this-relates-to-§4-known‑working-rdna3‑safe-path">
 <a id="section-27-672-how-this-relates-to-§4-known‑working-rdna3‑safe-path"></a>
+
 ### 6.7.2 How This Relates to **§4** (Known‑Working RDNA3‑Safe Path)
 
 Section 4 describes a configuration:  
@@ -529,6 +572,7 @@ Together, §4, §6.6, and §6.7 form a complete story:
 </section>
 <section role="region" aria-labelledby="section-28-7-empirical-evidence-from-training-&-inference-logs">
 <a id="section-28-7-empirical-evidence-from-training-&-inference-logs"></a>
+
 ### 7. Empirical Evidence From Training & Inference Logs
 
 The following observations come from real training and inference logs collected between May 29 & June 12, 2026 on an RDNA3 GPU (Radeon RX 7700 XT) using ROCm 7.2.1. These logs provide independent confirmation of the hazards described in **§§1–8**.
@@ -543,6 +587,7 @@ These observations come from a relatively small number of training and inference
 </section>
 <section role="region" aria-labelledby="section-29-71-evidence-for-sdma-interaction-with-compute-§65">
 <a id="section-29-71-evidence-for-sdma-interaction-with-compute-§65"></a>
+
 ### 7.1 Evidence for SDMA Interaction With Compute (§6.5)
 
 Across multiple training runs, enabling SDMA resulted in:  
@@ -586,6 +631,7 @@ The updated observation reinforce that SDMA is performing global memory ordering
 </section>
 <section role="region" aria-labelledby="section-30-72-evidence-for-wmma-mfma-hazards-§1-§61">
 <a id="section-30-72-evidence-for-wmma-mfma-hazards-§1-§61"></a>
+
 ### 7.2 Evidence for WMMA / MFMA Hazards (§1, §6.1)
 
 **Observed in logs**:  
@@ -614,6 +660,7 @@ The logs confirm that only ROCm-native kernels obey these rules, while Triton-ge
 </section>
 <section role="region" aria-labelledby="section-31-73-evidence-for-exec-masking-hazards-§2-§62">
 <a id="section-31-73-evidence-for-exec-masking-hazards-§2-§62"></a>
+
 ### 7.3 Evidence for EXEC Masking Hazards (§2, §6.2)
 
 **Observed in logs:**  
@@ -642,6 +689,7 @@ This supports the claim that EXEC masking must be fully restored before WMMA, an
 </section>
 <section role="region" aria-labelledby="section-32-74-evidence-for-flat-smem-waitcnt-hazards-§4-§5-§63">
 <a id="section-32-74-evidence-for-flat-smem-waitcnt-hazards-§4-§5-§63"></a>
+
 ### 7.4 Evidence for FLAT / SMEM Waitcnt Hazards (§4, §5, §6.3)
 
 **Observed in logs:**  
@@ -668,6 +716,7 @@ This confirms that:
 </section>
 <section role="region" aria-labelledby="section-33-75-evidence-for-lds-hazards-§6-§64">
 <a id="section-33-75-evidence-for-lds-hazards-§6-§64"></a>
+
 ### 7.5 Evidence for LDS Hazards (§6, §6.4)
 
 **Observed in logs:**  
@@ -688,6 +737,7 @@ This continues to support the claim that Triton’s row‑major LDS tiles are un
 </section>
 <section role="region" aria-labelledby="section-34-76-evidence-for-hipblaslt-instability-§7">
 <a id="section-34-76-evidence-for-hipblaslt-instability-§7"></a>
+
 ### 7.6 Evidence for hipBLASLt Instability (§7)
 
 **Observed in logs:**  
@@ -709,6 +759,7 @@ This confirms that hipBLASLt is not stable on RDNA3, consistent with the LDS and
 </section>
 <section role="region" aria-labelledby="section-35-77-evidence-for-the-known‑working-rdna3‑safe-path-§4">
 <a id="section-35-77-evidence-for-the-known‑working-rdna3‑safe-path-§4"></a>
+
 ### 7.7 Evidence for the Known‑Working RDNA3‑Safe Path (§4)
 
 All successful training and inference logs follow the RDNA3‑safe configuration:  
@@ -742,6 +793,7 @@ These results strongly reinforce that this configuration is the only known‑wor
 </section>
 <section role="region" aria-labelledby="section-36-8-community-reproducibility-&-contributions">
 <a id="section-36-8-community-reproducibility-&-contributions"></a>
+
 ### 8. Community Reproducibility & Contributions
 
 If you have RDNA3 hardware and are running QLoRA, FlashAttention, Triton, or ROCm‑native workloads, contributions are welcome. Logs, traces, and reproducibility reports help validate the architectural behaviors described in **§§1–8*.
@@ -763,6 +815,7 @@ Let's give the RDNA3 line the collective love it deserves!
 </section>
 <section role="region" aria-labelledby="section-37-9-rocm-724-update---june-17-2026">
 <a id="section-37-9-rocm-724-update---june-17-2026"></a>
+
 ### 9. ROCm 7.2.4 Update  - June 17, 2026
 
 ROCm 7.2.4 introduces kernel‑correctness and backend‑stability improvements that directly align with the RDNA3 ISA‑level hazards documented in earlier sections.
@@ -814,6 +867,7 @@ The involvement of the local engineering‑assistant model demonstrates the begi
 </section>
 <section role="region" aria-labelledby="section-38-10-zen-3-ryzen-5700x3d-cpu-environmental-fixes">
 <a id="section-38-10-zen-3-ryzen-5700x3d-cpu-environmental-fixes"></a>
+
 ### 10. Zen 3 / Ryzen 5700X3D CPU Environmental Fixes
 
 *(Stability Requirements for QLoRA, FlashAttention, and RDNA3‑Safe Training)*  
@@ -827,6 +881,7 @@ This section documents the **minimal, reproducible CPU configuration** required 
 </section>
 <section role="region" aria-labelledby="section-39-101-why-cpu-fixes-matter-on-zen-3">
 <a id="section-39-101-why-cpu-fixes-matter-on-zen-3"></a>
+
 ### 10.1 Why CPU Fixes Matter on Zen 3
 
 RDNA3 instability is not *only* a GPU‑side issue. The PDF logs show that RDNA3’s hazards (WMMA dependency bubbles, EXEC masking, FLAT waitcnt rules) interact badly with:  
@@ -845,6 +900,7 @@ The fixes below eliminate those interactions.
 </section>
 <section role="region" aria-labelledby="section-40-102-required-bios-level-fixes">
 <a id="section-40-102-required-bios-level-fixes"></a>
+
 ### 10.2 Required BIOS-Level Fixes
 
 - **Disable Global C‑States:** prevents frequency‑collapse stalls during GPU kernel dispatch
@@ -862,6 +918,7 @@ These settings directly align with the RDNA3‑safe path described in the BEATEK
 </section>
 <section role="region" aria-labelledby="section-41-103-required-kernel-parameters">
 <a id="section-41-103-required-kernel-parameters"></a>
+
 ### 10.3 Required Kernel Parameters
 
 Add the following to GRUB:  
@@ -876,6 +933,7 @@ Effects:
 </section>
 <section role="region" aria-labelledby="section-42-104-required-runtime-settings">
 <a id="section-42-104-required-runtime-settings"></a>
+
 ### 10.4 Required Runtime Settings
 
 - **CPU Governor** = performance
@@ -891,6 +949,7 @@ These settings ensure the CPU never downclocks during RDNA3‑heavy workloads.
 </section>
 <section role="region" aria-labelledby="section-43-105-observed-effects-after-applying-fixes">
 <a id="section-43-105-observed-effects-after-applying-fixes"></a>
+
 ### 10.5 Observed Effects After Applying Fixes
 
 - Training no longer crashes in early epochs
@@ -906,6 +965,7 @@ These settings ensure the CPU never downclocks during RDNA3‑heavy workloads.
 </section>
 <section role="region" aria-labelledby="section-44-106-relationship-to-rdna3-isa-hazards">
 <a id="section-44-106-relationship-to-rdna3-isa-hazards"></a>
+
 ### 10.6 Relationship to RDNA3 ISA Hazards
 
 The PDF highlights several GPU‑side hazards:
@@ -928,6 +988,7 @@ The CPU fixes eliminate these amplification vectors.
 </section>
 <section role="region" aria-labelledby="section-45-107-minimal-zen-3-5700x3d-stable-configuration">
 <a id="section-45-107-minimal-zen-3-5700x3d-stable-configuration"></a>
+
 ### 10.7 Minimal Zen 3 / 5700X3D Stable Configuration
 
 Required:  
@@ -945,6 +1006,7 @@ Optional but recommended:
 </section>
 <section role="region" aria-labelledby="section-46-108-validation-evidence">
 <a id="section-46-108-validation-evidence"></a>
+
 ### 10.8 Validation Evidence
 
 - **A13:** Stable qwen run after CPU fixes
@@ -957,9 +1019,32 @@ Optional but recommended:
 </section>
 <section role="region" aria-labelledby="section-47-109-before-vs-after-cpu-environmental-fixes-zen-3-ryzen-5700x3d">
 <a id="section-47-109-before-vs-after-cpu-environmental-fixes-zen-3-ryzen-5700x3d"></a>
-### 10.9 Before vs After CPU Environmental Fixes (Zen 3 / Ryzen 5700X3D)
 
-**Metric****Pre‑Fix (06/10–06/12)****Post‑Fix (06/13)****Improvement****Early‑epoch stability**Unstable, stalls, LR jitterFully stable✔ Major**Warmup spike**Present in some runsNone✔**NaNs**None (but unstable gradients)None—**Loss curve shape**Jagged, unevenSmooth, monotonic✔**Loss delta (Qwen)**4.1868 → 1.17698 (Δ=3.00982)0.15 → 0.10 (Δ=0.05)✔ Huge smoothness gain**Loss delta (TinyLlama)**3.5881 → 2.08482 (Δ=1.50323)12.033 → 0.3636 (Δ=11.6694)✔ Massive convergence**Runtime (Qwen)**109.18 min109.5 min≈ Same**Steps/sec (TinyLlama)**0.5910.599Slight ↑**VRAM Peak (Qwen)**11.3 GB11.5 GB≈ Same**CPU RAM Peak**22–29 GB~5.9 GB✔ Huge reduction**IO Wait**0%0%—**SDMA stalls**OccasionalNone✔**Allocator fragmentation**PossibleNone✔**Thermal throttling**MildNone✔**Dataloader jitter**YesNone✔**PCIe ASPM latency spikes**YesNone✔**C‑state frequency collapse**YesNone✔**MFMA hazard amplification**PossibleNone✔**waitcnt fence issues**PossibleNone✔**EXEC mask desync**NoneNone—**Cross‑vendor leakage**NoneNone—**Overall stability**MediumExcellent✔ Major
+### 10.9 Before vs After CPU Environmental Fixes (Zen 3 / Ryzen 5700X3D)
+| **Metric** | **Pre‑Fix (06/10–06/12)** | **Post‑Fix (06/13)** | **Improvement** |
+|-------|------------------------|------------------|-------------|
+| **Early‑epoch stability** | Unstable, stalls, LR jitter | Fully stable | ✔ Major |
+| **Warmup spike** | Present in some runs | None | ✔ |
+| **NaNs** | None (but unstable gradients) | None | — |
+| **Loss curve shape** | Jagged, uneven | Smooth, monotonic | ✔ |
+| **Loss delta (Qwen)** | 4.1868 → 1.17698 (Δ=3.00982) | 0.15 → 0.10 (Δ=0.05) | ✔ Huge smoothness gain |
+| **Loss delta (TinyLlama)** | 3.5881 → 2.08482 (Δ=1.50323) | 12.033 → 0.3636 (Δ=11.6694) | ✔ Massive convergence |
+| **Runtime (Qwen)** | 109.18 min | 109.5 min | ≈ Same |
+| **Steps/sec (TinyLlama)** | 0.591 | 0.599 | Slight ↑ |
+| **VRAM Peak (Qwen)** | 11.3 GB | 11.5 GB | ≈ Same |
+| **CPU RAM Peak** | 22–29 GB | ~5.9 GB | ✔ Huge reduction |
+| **IO Wait** | 0% | 0% | — |
+| **SDMA stalls** | Occasional | None | ✔ |
+| **Allocator fragmentation** | Possible | None | ✔ |
+| **Thermal throttling** | Mild | None | ✔ |
+| **Dataloader jitter** | Yes | None | ✔ |
+| **PCIe ASPM latency spikes** | Yes | None | ✔ |
+| **C‑state frequency collapse** | Yes | None | ✔ |
+| **MFMA hazard amplification** | Possible | None | ✔ |
+| **waitcnt fence issues** | Possible | None | ✔ |
+| **EXEC mask desync** | None | None | — |
+| **Cross‑vendor leakage** | None | None | — |
+| **Overall stability** | Medium | Excellent | ✔ Major |
 ---
 
 </section>
@@ -967,7 +1052,23 @@ Optional but recommended:
 <a id="section-48-1010-rdna3-gpu-hazard-profile-before-vs-after-cpu-environmental-fixes"></a>
 ### 10.10 RDNA3 GPU Hazard Profile Before vs After CPU Environmental Fixes
 
-Hazard / BehaviorPre‑Fix (06/10–06/12)Post‑Fix (06/13)Improvement**SDMA stalls**Occasional under load; intermittent dispatch delaysNone observed across all runs✔ Major**Allocator fragmentation**Possible during long QLoRA runsNone; stable memory reuse✔**Thermal throttling**Mild during extended epochsNone; temps stable✔**Dataloader jitter**Yes; CPU scheduling jitter amplified GPU stallsNone; smooth batch delivery✔**PCIe ASPM latency spikes**Yes; caused dispatch bubblesNone; ASPM disabled✔**C‑state frequency collapse**Yes; caused CPU‑side stalls → GPU starvationNone; C‑states disabled✔**MFMA hazard amplification**Possible when CPU jitter aligned with WMMA bubblesNone; MFMA path stable✔**waitcnt fence issues**Possible under heavy loadNone✔**EXEC mask desync**NoneNone—**FLAT_SCRATCH faults**NoneNone—**Cross‑vendor leakage**NoneNone—**Gradient instability**Mild jitter in early stepsNone; smooth gradients✔**Warmup instability**Present in some pre‑fix runsNone✔**NaNs**NoneNone—**Overall GPU stability**Medium; sensitive to CPU behaviorExcellent; fully stable✔ Major
+| Hazard / Behavior | Pre‑Fix (06/10–06/12) | Post‑Fix (06/13) | Improvement |
+|-------------------|------------------------|------------------|-------------|
+| **SDMA stalls** | Occasional under load; intermittent dispatch delays | None observed across all runs | ✔ Major |
+| **Allocator fragmentation** | Possible during long QLoRA runs | None; stable memory reuse | ✔ |
+| **Thermal throttling** | Mild during extended epochs | None; temps stable | ✔ |
+| **Dataloader jitter** | Yes; CPU scheduling jitter amplified GPU stalls | None; smooth batch delivery | ✔ |
+| **PCIe ASPM latency spikes** | Yes; caused dispatch bubbles | None; ASPM disabled | ✔ |
+| **C‑state frequency collapse** | Yes; caused CPU‑side stalls → GPU starvation | None; C‑states disabled | ✔ |
+| **MFMA hazard amplification** | Possible when CPU jitter aligned with WMMA bubbles | None; MFMA path stable | ✔ |
+| **waitcnt fence issues** | Possible under heavy load | None | ✔ |
+| **EXEC mask desync** | None | None | — |
+| **FLAT_SCRATCH faults** | None | None | — |
+| **Cross‑vendor leakage** | None | None | — |
+| **Gradient instability** | Mild jitter in early steps | None; smooth gradients | ✔ |
+| **Warmup instability** | Present in some pre‑fix runs | None | ✔ |
+| **NaNs** | None | None | — |
+| **Overall GPU stability** | Medium; sensitive to CPU behavior | Excellent; fully stable | ✔ Major |
 ---
 
 </section>
@@ -975,15 +1076,38 @@ Hazard / BehaviorPre‑Fix (06/10–06/12)Post‑Fix (06/13)Improvement**SDMA st
 <a id="section-49-1011-cpu-&-dataloader-behavior-before-vs-after-cpu-environmental-fixes"></a>
 ### 10.11 CPU & Dataloader Behavior Before vs After CPU Environmental Fixes
 
-Metric / BehaviorPre‑Fix (06/10–06/12)Post‑Fix (06/13)Improvement**CPU governor**ondemand / powersaveperformance✔ Major**EPP (Energy Preference)**balancedperformance✔**Global C‑States**EnabledDisabled✔**PCIe ASPM**EnabledDisabled✔**CPU frequency stability**Collapsed under loadFlat, stable✔**Dataloader jitter**FrequentNone✔**Batch latency variance**HighNear‑zero✔**IO wait**0%0%—**CPU RAM peak**22–29 GB~5.9 GB✔ Huge reduction**Swap activity**Minimal but presentNone✔**Thread scheduling**JitteryStable✔**Overall CPU stability**MediumExcellent✔ Major
+| Metric / Behavior | Pre‑Fix (06/10–06/12) | Post‑Fix (06/13) | Improvement |
+|-------------------|------------------------|------------------|-------------|
+| **CPU governor** | ondemand / powersave | performance | ✔ Major |
+| **EPP (Energy Preference)** | balanced | performance | ✔ |
+| **Global C‑States** | Enabled | Disabled | ✔ |
+| **PCIe ASPM** | Enabled | Disabled | ✔ |
+| **CPU frequency stability** | Collapsed under load | Flat, stable | ✔ |
+| **Dataloader jitter** | Frequent | None | ✔ |
+| **Batch latency variance** | High | Near‑zero | ✔ |
+| **IO wait** | 0% | 0% | — |
+| **CPU RAM peak** | 22–29 GB | ~5.9 GB | ✔ Huge reduction |
+| **Swap activity** | Minimal but present | None | ✔ |
+| **Thread scheduling** | Jittery | Stable | ✔ |
+| **Overall CPU stability** | Medium | Excellent | ✔ Major |
 ---
 
 </section>
 <section role="region" aria-labelledby="section-50-1012-memory-&-io-behavior-before-vs-after-fixes">
 <a id="section-50-1012-memory-&-io-behavior-before-vs-after-fixes"></a>
 ### 10.12 Memory & IO Behavior Before vs After Fixes
-
-MetricPre‑Fix (06/10–06/12)Post‑Fix (06/13)Improvement**VRAM Used (Qwen)**~7.4 GB~7.5 GB≈ Same**VRAM Peak (Qwen)**11.3 GB11.5 GB≈ Same**VRAM Used (TinyLlama)**3.8–4.5 GB3.8–4.6 GB≈ Same**GTT Usage**4.2 → 4.7 GBN/A (stable)✔**UMA Carveout**~5.7 GBN/A—**CPU RAM Peak**22–29 GB~5.9 GB✔ Huge reduction**Swap Usage**4–5 MB4–5 MB—**IO Wait**0%0%—**Allocator fragmentation**PossibleNone✔**Overall memory behavior**High varianceStable✔ Major
+| Metric | Pre‑Fix (06/10–06/12) | Post‑Fix (06/13) | Improvement |
+|--------|------------------------|------------------|-------------|
+| **VRAM Used (Qwen)** | ~7.4 GB | ~7.5 GB | ≈ Same |
+| **VRAM Peak (Qwen)** | 11.3 GB | 11.5 GB | ≈ Same |
+| **VRAM Used (TinyLlama)** | 3.8–4.5 GB | 3.8–4.6 GB | ≈ Same |
+| **GTT Usage** | 4.2 → 4.7 GB | N/A (stable) | ✔ |
+| **UMA Carveout** | ~5.7 GB | N/A | — |
+| **CPU RAM Peak** | 22–29 GB | ~5.9 GB | ✔ Huge reduction |
+| **Swap Usage** | 4–5 MB | 4–5 MB | — |
+| **IO Wait** | 0% | 0% | — |
+| **Allocator fragmentation** | Possible | None | ✔ |
+| **Overall memory behavior** | High variance | Stable | ✔ Major |
 ---
 
 </section>

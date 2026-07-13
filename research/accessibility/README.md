@@ -15,6 +15,7 @@ June 2026
 </section>
 <section role="region" aria-labelledby="section-3-table-of-contents">
 <a id="section-3-table-of-contents"></a>
+
 ## Table of Contents
 <nav role="navigation" aria-label="Table of contents">
 aria-label="Table of contents">
@@ -87,6 +88,7 @@ aria-label="Table of contents">
 </nav>
 <section role="region" aria-labelledby="section-4-methods-and-scope">
 <a id="section-4-methods-and-scope"></a>
+
 ## Methods and Scope
 
 This thesis synthesizes empirical evidence from four domains: hardware‑level debugging on RDNA3 GPUs, accessibility engineering and document‑structure analysis, clinical workflow evaluation, and large‑language‑model behavior under varying structural constraints. All claims are grounded in reproducible logs, documented system behavior, or published research. The scope is limited to structural failure modes that propagate across layers of a system and the accessibility constraints that prevent them. The analysis focuses on deterministic structure as the common stabilizing factor across hardware, software, and human‑facing systems, and excludes domains where failures arise primarily from content accuracy rather than structural ambiguity.
@@ -98,6 +100,7 @@ The expanded cost model introduced in this work reflects the scale of modern sys
 </section>
 <section role="region" aria-labelledby="section-5-abstract">
 <a id="section-5-abstract"></a>
+
 ## Abstract
 
 Accessibility built in from the start is a quality multiplier, not a compliance checkbox. It reduces rework costs by up to 100×, improves AI model extraction accuracy by up to 75 percent, expands audience reach to more than 1.3 billion disabled people worldwide, and produces documentation that outperforms inaccessible alternatives on every measurable axis. These are not separate benefits. They are the same benefit, expressed at different layers of the same system.
@@ -115,14 +118,25 @@ The cost structure of deferred accessibility is well documented, but the scale o
 </section>
 <section role="region" aria-labelledby="section-6-definitions">
 <a id="section-6-definitions"></a>
+
 ## Definitions
 
-**Term****Definition****Deterministic language**A language in which expressions have a single valid interpretation, a single valid ordering, and a single valid outcome given the same inputs. Examples include mathematics, accessibility specifications, and hardware instruction sets.**Structural ambiguity**A condition in which a system allows multiple interpretations of the same input. Structural ambiguity produces unpredictable behavior because downstream components cannot rely on a single, stable meaning.**Silent failure**A failure mode in which a system produces output that appears correct but is wrong in ways that are not detectable by the system itself. Silent failures propagate because no error signal is generated.**Propagation**The process by which an error, ambiguity, or omission introduced at one layer of a system moves into downstream layers. Propagation is a structural phenomenon, not a user‑level mistake.**Typed input**Input that carries explicit structure, constraints, or semantics. Typed input enables predictable parsing and reduces the likelihood of silent failure. Untyped input forces the system to infer structure, which increases ambiguity.**Deterministic backbone**A structural foundation that stabilizes system behavior. In this thesis, accessibility, mathematics, and hardware instruction sets function as deterministic backbones.**Downstream cost**The operational, financial, legal, or human cost that arises when ambiguity or inaccessibility is introduced early in a system and must be corrected later.**Compounding debt**The accumulation of downstream cost over time when structural issues are not addressed at the design phase. Compounding debt appears in codebases, clinical workflows, accessibility pipelines, and AI models.
+| **Term** | **Definition** |
+| --- | --- |
+| **Deterministic language** | A language in which expressions have a single valid interpretation, a single valid ordering, and a single valid outcome given the same inputs. Examples include mathematics, accessibility specifications, and hardware instruction sets. |
+| **Structural ambiguity** | A condition in which a system allows multiple interpretations of the same input. Structural ambiguity produces unpredictable behavior because downstream components cannot rely on a single, stable meaning. |
+| **Silent failure** | A failure mode in which a system produces output that appears correct but is wrong in ways that are not detectable by the system itself. Silent failures propagate because no error signal is generated. |
+| **Propagation** | The process by which an error, ambiguity, or omission introduced at one layer of a system moves into downstream layers. Propagation is a structural phenomenon, not a user‑level mistake. |
+| **Typed input** | Input that carries explicit structure, constraints, or semantics. Typed input enables predictable parsing and reduces the likelihood of silent failure. Untyped input forces the system to infer structure, which increases ambiguity. |
+| **Deterministic backbone** | A structural foundation that stabilizes system behavior. In this thesis, accessibility, mathematics, and hardware instruction sets function as deterministic backbones. |
+| **Downstream cost** | The operational, financial, legal, or human cost that arises when ambiguity or inaccessibility is introduced early in a system and must be corrected later. |
+| **Compounding debt** | The accumulation of downstream cost over time when structural issues are not addressed at the design phase. Compounding debt appears in codebases, clinical workflows, accessibility pipelines, and AI models. |
 ---
 
 </section>
 <section role="region" aria-labelledby="section-7-§1-introduction-the-argument-in-full">
 <a id="section-7-§1-introduction-the-argument-in-full"></a>
+
 ## §1 Introduction: The Argument in Full
 
 Accessibility is not charity. It is the **highest‑ROI** design decision available at the start of a project, and the only one that simultaneously reduces legal exposure, expands the addressable market, improves AI and machine‑parsing performance, and lowers downstream maintenance costs. Every other architectural choice affects only a subset of these outcomes. **Accessibility affects all of them at once.**
@@ -142,6 +156,7 @@ The RDNA3 ISA research presented here began as an attempt to build tools that wo
 </section>
 <section role="region" aria-labelledby="section-8-§2-the-retrofit-tax-why-deferred-accessibility-always-costs-more">
 <a id="section-8-§2-the-retrofit-tax-why-deferred-accessibility-always-costs-more"></a>
+
 ## §2 The Retrofit Tax: Why Deferred Accessibility Always Costs More
 
 Most organizations treat accessibility as a post‑launch audit item, something to address once the product is live and complaints begin arriving. That sequencing choice is not a minor inefficiency. It is the root cause of cost overruns, lawsuits, and the six‑month remediation sprints that consume entire roadmaps. The issue is not a lack of concern for accessibility. The issue is that accessibility is deferred to a phase where fixing it is structurally expensive.
@@ -150,6 +165,7 @@ Understanding why requires examining two forces that compound each other: the do
 
 <section role="region" aria-labelledby="section-9-§21-the-1-10-100-rule">
 <a id="section-9-§21-the-1-10-100-rule"></a>
+
 ### §2.1 The 1-10-100 Rule
 
 WebAIM’s analysis of post‑launch remediation is clear. Fixing accessibility issues after release costs roughly ten times more than addressing them during initial development. The further downstream a defect travels, the more systems it touches, the more documentation it contaminates, and the more expensive it becomes to unwind. This pattern is not unique to accessibility. It reflects the general behavior of architectural defects that propagate before being caught, a pattern known as the 1‑10‑100 rule.
@@ -166,6 +182,7 @@ Accessibility defects follow this rule with particular severity because they are
 </section>
 <section role="region" aria-labelledby="section-10-§211-when-100-isn’t-enough-system‑scale-drift-and-the-1‑10‑100‑1000-rule">
 <a id="section-10-§211-when-100-isn’t-enough-system‑scale-drift-and-the-1‑10‑100‑1000-rule"></a>
+
 ### §2.1.1 When 100 Isn’t Enough: System‑Scale Drift and the 1‑10‑100‑1000 Rule
 
 The classic 1‑10‑100 rule describes the escalating cost of fixing defects as they move downstream. But accessibility failures in healthcare, enterprise platforms, and AI‑mediated systems do not behave like isolated defects. They accumulate across **institutions, product generations, regulatory cycles, and clinical workflows**. At this scale, the cost curve steepens beyond the traditional model.
@@ -190,6 +207,7 @@ This dynamic is reflected in the litigation and enforcement timelines. Once acce
 </section>
 <section role="region" aria-labelledby="section-11-§22-legal-exposure-is-accelerating">
 <a id="section-11-§22-legal-exposure-is-accelerating"></a>
+
 ### §2.2 Legal Exposure Is Accelerating
 
 Digital accessibility lawsuits in the United States increased by more than 300 percent from 2018 to 2023. A single web accessibility lawsuit can cost up to 350,000 dollars in legal fees alone, before remediation costs, before reputational damage, and before the architectural overhaul that typically follows a settlement. This is not a niche compliance risk. It is the mainstream market reality. It is also accelerating as AI‑driven search tools increasingly penalize unstructured and inaccessible content at the discovery layer.
@@ -203,14 +221,20 @@ The retrofit tax applies equally to GPU kernels and to web applications. The cos
 **Table 1. Build‑In vs. Retrofit Cost Comparison by Accessibility Feature**
 
 Multiplier reflects documented remediation cost ratios.
-
-**Feature****Build‑In Cost****Retrofit Cost****Multiplier**Color contrastDesign token choice with negligible development timeComponent library audit and full redesign pass10–30xARIA labelsMinutes per componentPost‑hoc instrumentation of the entire UI surface15–25xAlt textSeconds per imageAudit and retroactive writing for all archived images20xAccessible PDF templateOne‑time template configurationDocument‑by‑document recreation and tagging5–15xForm error handlingBuilt into initial UX specificationUX research, redesign, and full retest cycle8–20x
+| **Feature** | **Build‑In Cost** | **Retrofit Cost** | **Multiplier** |
+| --- | --- | --- | --- |
+| Color contrast | Design token choice with negligible development time | Component library audit and full redesign pass | 10–30x |
+| ARIA labels | Minutes per component | Post‑hoc instrumentation of the entire UI surface | 15–25x |
+| Alt text | Seconds per image | Audit and retroactive writing for all archived images | 20x |
+| Accessible PDF template | One‑time template configuration | Document‑by‑document recreation and tagging | 5–15x |
+| Form error handling | Built into initial UX specification | UX research, redesign, and full retest cycle | 8–20x | 
 ---
 
 </section>
 </section>
 <section role="region" aria-labelledby="section-12-§3-accessibility-as-structure-semantic-markup-as-shared-infrastructure">
 <a id="section-12-§3-accessibility-as-structure-semantic-markup-as-shared-infrastructure"></a>
+
 ## §3 Accessibility as Structure: Semantic Markup as Shared Infrastructure
 
 Accessible content is structurally sound content. WCAG semantics, including proper HTML elements, heading hierarchy, alt text, ARIA roles, and descriptive link text, are not additions layered onto a finished product. They are the information architecture. They define the structure that both humans and machines rely on to parse, index, summarize, and route content. When accessibility is omitted, the impact is not limited to disabled users. Every downstream system that consumes the content inherits the ambiguity.
@@ -219,6 +243,7 @@ The structural properties that make content accessible to a screen‑reader user
 
 <section role="region" aria-labelledby="section-13-§31-semantic-structure-as-shared-infrastructure">
 <a id="section-13-§31-semantic-structure-as-shared-infrastructure"></a>
+
 ### §3.1 Semantic Structure as Shared Infrastructure
 
 A 2025 analysis of ten thousand websites quantified the traffic consequences of this structure gap. Accessible and WCAG‑compliant sites gained **twenty‑three percent** more organic search traffic and ranked for **twenty‑seven percent** more keywords than non‑compliant peers. Non‑accessible sites lost **twenty to thirty percent** of their traffic to emerging AI‑driven search tools that favor well‑structured content. The content existed. **The signal did not.**
@@ -230,6 +255,7 @@ Ambiguity is not a neutral property of content. It is a cost, and every downstre
 </section>
 <section role="region" aria-labelledby="section-14-§32-the-hardware-parallel-rdna3-typed-instruction-streams">
 <a id="section-14-§32-the-hardware-parallel-rdna3-typed-instruction-streams"></a>
+
 ### §3.2 The Hardware Parallel: RDNA3 Typed Instruction Streams
 
 The AMD RDNA3 ISA provides a hardware‑level illustration of the same principle. RDNA3 compute units are optimized for typed and structured instruction streams. The dual‑issue scalar and vector pipelines achieve peak throughput only when instruction types are clearly differentiated and predictable. Ambiguous or mixed instruction sequences degrade performance, not by producing errors, but by forcing the hardware to resolve ambiguity at runtime. This is the same throughput penalty that AI systems incur when parsing unstructured content.
@@ -246,6 +272,7 @@ This is the hardware equivalent of unstructured content reaching an AI parser. T
 </section>
 <section role="region" aria-labelledby="section-15-§4-structure-is-signal-how-accessibility-improves-ai-behavior">
 <a id="section-15-§4-structure-is-signal-how-accessibility-improves-ai-behavior"></a>
+
 ## §4 Structure Is Signal: How Accessibility Improves AI Behavior
 
 The claim that accessibility improves AI behavior is not a design aspiration. It is *“a measurable, reproducible, quantified finding.”* AI models extract meaning from structure. Accessible documents are semantically structured documents. That structure is machine‑readable signal, and the performance difference between structured and unstructured input is not marginal. It is the difference between a model that reasons correctly and one that hallucinates, misattributes, or silently drops data.
@@ -258,6 +285,7 @@ Together, they show that ambiguity is not a content problem. It is an architectu
 
 <section role="region" aria-labelledby="section-16-§41-quantified-performance-gains-from-structured-input">
 <a id="section-16-§41-quantified-performance-gains-from-structured-input"></a>
+
 ### §4.1 Quantified Performance Gains from Structured Input
 
 A 2025 XBRL study found that structured financial documents produced forty to seventy‑five percent fewer extraction errors when parsed by large language models. Structured formats reduce the search space the model must navigate, increase confidence, and decrease error rates. A separate knowledge‑graph study reported that integrating structured graph data improved accuracy, reduced hallucinations, and increased explainability. The mechanism is the same in both cases. **Structure reduces ambiguity.**
@@ -269,18 +297,28 @@ Building for a screen‑reader user and building for an AI system are not differ
 </section>
 <section role="region" aria-labelledby="section-17-§42-accessibility-features-as-ai-performance-features">
 <a id="section-17-§42-accessibility-features-as-ai-performance-features"></a>
+
 ### §4.2 Accessibility Features as AI Performance Features
 
 Accessibility features improve AI performance because they reduce ambiguity at the point of authoring. The following table summarizes the relationship between common accessibility practices and their direct impact on model behavior.
 
 **Table 2. Accessibility features and their AI performance impact**
 
-**Accessibility Feature****AI Benefit When Present****Degradation When Absent**Semantic heading hierarchyCorrect outline extraction and accurate section weightingFlat text with misranked contentScoped table headersAccurate row and column attributionMisattributed cells and structural confusionAlt text on charts and imagesChart data becomes parseable textImage content becomes opaque to the modelDescriptive link textLink intent and destination become parseableGeneric text such as “click here” carries no semantic valueLogical reading orderContent parsed in intended sequenceLayout and reading order fall out of alignmentARIA landmark rolesRegions become identifiable for weightingNavigation chrome treated as body textStructured formats such as XBRLFewer extraction errors and higher accuracySilent data loss and unit or scaling errors
+| **Accessibility Feature** | **AI Benefit When Present** | **Degradation When Absent** |
+| --- | --- | --- |
+| Semantic heading hierarchy | Correct outline extraction and accurate section weighting | Flat text with misranked content |
+| Scoped table headers | Accurate row and column attribution | Misattributed cells and structural confusion |
+| Alt text on charts and images | Chart data becomes parseable text | Image content becomes opaque to the model |
+| Descriptive link text | Link intent and destination become parseable | Generic text such as “click here” carries no semantic value |
+| Logical reading order | Content parsed in intended sequence | Layout and reading order fall out of alignment |
+| ARIA landmark roles | Regions become identifiable for weighting | Navigation chrome treated as body text |
+| Structured formats such as XBRL | Fewer extraction errors and higher accuracy | Silent data loss and unit or scaling errors |
 Accessible structure is not a human accommodation. It is the input format that modern information systems are optimized to consume.
 
 </section>
 <section role="region" aria-labelledby="section-18-§43-the-hardware-parallel-rdna3-and-silent-failure-modes">
 <a id="section-18-§43-the-hardware-parallel-rdna3-and-silent-failure-modes"></a>
+
 ### §4.3 The Hardware Parallel: RDNA3 and Silent Failure Modes
 
 Instruction‑set behavior on AMD RDNA3 hardware illustrates the same principle at the hardware level. RDNA3 compute units are optimized for typed and structured instruction streams. When instruction types are clearly differentiated and predictable, the dual‑issue scalar and vector pipelines achieve peak throughput. When instruction sequences are ambiguous or mixed, throughput degrades. The hardware resolves ambiguity at runtime rather than producing an error.
@@ -292,6 +330,7 @@ This is the hardware equivalent of unstructured content reaching an AI parser. T
 </section>
 <section role="region" aria-labelledby="section-19-§44-structure-as-the-unifying-mechanism">
 <a id="section-19-§44-structure-as-the-unifying-mechanism"></a>
+
 ### §4.4 Structure as the Unifying Mechanism
 
 Across accessibility research, AI performance studies, and RDNA3 ISA behavior, the same pattern emerges. Screen readers require structure. Search engines require structure. Large language models require structure. GPU pipelines require structure. **When structure is present, systems behave predictably.** When structure is absent, systems behave unpredictably and **silently wrong**.
@@ -304,6 +343,7 @@ When structure is absent at scale, the resulting ambiguity compounds across laye
 </section>
 <section role="region" aria-labelledby="section-20-§45-mathematics-and-accessibility-as-deterministic-backbones">
 <a id="section-20-§45-mathematics-and-accessibility-as-deterministic-backbones"></a>
+
 ## §4.5 Mathematics and Accessibility as Deterministic Backbones
 
 Large language models behave most reliably when trained on two forms of structured language: mathematics and accessibility specifications. Both share the same properties. They have explicit rules, stepwise evaluation, unambiguous structure, and no tolerance for invented values. Both operate as deterministic backbones that stabilize model behavior.
@@ -312,6 +352,7 @@ Models trained with mathematical reasoning hallucinate less. Models trained with
 
 <section role="region" aria-labelledby="section-21-§451-mathematics-as-the-purest-deterministic-language">
 <a id="section-21-§451-mathematics-as-the-purest-deterministic-language"></a>
+
 ### §4.5.1 Mathematics as the Purest Deterministic Language
 
 Mathematics is the only language with no metaphor, no intent inference, and no ambiguity in its operational core. Every statement is explicit. Every operation has a defined order. Every output is predictable from its inputs. There is no room for interpretation or approximation. The system either follows the rule or it does not, and the output reflects that distinction exactly.
@@ -321,6 +362,7 @@ This makes mathematics fundamentally different from natural language as a traini
 </section>
 <section role="region" aria-labelledby="section-22-§452-stepwise-reasoning">
 <a id="section-22-§452-stepwise-reasoning"></a>
+
 ### §4.5.2 Stepwise Reasoning
 
 Mathematical proofs and derivations require each step to follow from the previous one with no jumps, no elisions, and no assumed connectives. A model trained on this pattern applies the same sequential discipline to multi‑step reasoning tasks in other domains.
@@ -330,6 +372,7 @@ Accessibility evaluation is inherently sequential. It requires the system to com
 </section>
 <section role="region" aria-labelledby="section-23-§453-deterministic-rule‑following">
 <a id="section-23-§453-deterministic-rule‑following"></a>
+
 ### §4.5.3 Deterministic Rule‑Following
 
 Mathematical rules are not suggestions. They apply consistently, produce predictable outputs, and do not bend to context or tone. ARIA specifications, WCAG success criteria, AAM mappings, and ACCNAME computation rules share this property. They are protocol‑level constraints, not guidelines subject to interpretation.
@@ -339,6 +382,7 @@ Mathematical training teaches a model that rules must be followed as stated, tha
 </section>
 <section role="region" aria-labelledby="section-24-§454-error-localization">
 <a id="section-24-§454-error-localization"></a>
+
 ### §4.5.4 Error Localization
 
 Mathematical reasoning trains a model to identify precisely where a reasoning chain breaks. The model does not simply conclude that an answer is wrong. It identifies the step where the error was introduced. That capability maps directly onto accessibility evaluation tasks. It enables the model to determine which ARIA attribute is incorrect, which relationship is missing, which keyboard step is out of sequence, or which AAM mapping is violated.
@@ -348,6 +392,7 @@ A model with a mathematical reasoning backbone becomes better at pinpointing str
 </section>
 <section role="region" aria-labelledby="section-25-§455-pattern-generalization">
 <a id="section-25-§455-pattern-generalization"></a>
+
 ### §4.5.5 Pattern Generalization
 
 Mathematics trains a model to recognize structural patterns, generalize them across instances, and apply them consistently without collapsing them into noise. Accessibility interaction patterns, including menus, dialogs, listboxes, trees, and grids, are structural patterns in exactly this sense.
@@ -357,6 +402,7 @@ A model trained to recognize and generalize mathematical patterns applies the sa
 </section>
 <section role="region" aria-labelledby="section-26-§456-hallucination-reduction">
 <a id="section-26-§456-hallucination-reduction"></a>
+
 ### §4.5.6 Hallucination Reduction
 
 Hallucinations in structured output tasks are rarely factual errors. They are structural errors. They appear as invented ARIA roles, invented states, invented relationships, truncated ACCNAME computations, malformed JSON schemas, and other outputs that violate the constraint space the model was given. These failures occur when the model drifts outside the defined structure and begins inventing form rather than applying rules.
@@ -372,6 +418,7 @@ Hallucination reduction is not a side effect. It is a direct consequence of trai
 </section>
 <section role="region" aria-labelledby="section-27-§457-accessibility-as-mathematics-in-english-form">
 <a id="section-27-§457-accessibility-as-mathematics-in-english-form"></a>
+
 ### §4.5.7 Accessibility as Mathematics in English Form
 
 Accessibility specifications are not natural language in the ordinary sense. WCAG success criteria, ARIA role semantics, AAM mappings, and ACCNAME computation rules share the defining properties of a formal specification language: they are rule-bound, stepwise, explicit, error-intolerant, protocol-like, and high in semantic density. Every term is defined. Every constraint is stated. Every deviation is a violation, not a style choice.
@@ -390,6 +437,7 @@ Both languages, despite their surface differences, produce the same category of 
 </section>
 <section role="region" aria-labelledby="section-28-§458-the-dual-backbone-theory">
 <a id="section-28-§458-the-dual-backbone-theory"></a>
+
 ### §4.5.8 The Dual-Backbone Theory
 
 If mathematics provides the deterministic reasoning backbone, and accessibility specifications provide the structured natural language backbone, then a model trained on both has access to two mutually reinforcing stability systems operating at different layers of its architecture.
@@ -422,6 +470,7 @@ Large language models benefit from two deterministic languages operating at diff
 </section>
 <section role="region" aria-labelledby="section-29-§459-the-curriculum-structure-law-reasoning-language">
 <a id="section-29-§459-the-curriculum-structure-law-reasoning-language"></a>
+
 ### §4.5.9 The Curriculum: Structure, Law, Reasoning, Language
 
 The dual‑backbone theory implies a specific developmental sequence for training stable models. The sequence is not arbitrary. It reflects the dependency structure of the capabilities being built. Each stage provides the substrate the next stage requires.
@@ -444,6 +493,7 @@ The correct training sequence for structurally stable large language models is: 
 </section>
 <section role="region" aria-labelledby="section-30-§4510-why-this-applies-to-every-llm">
 <a id="section-30-§4510-why-this-applies-to-every-llm"></a>
+
 ### §4.5.10 Why This Applies to Every LLM
 
 The dual‑backbone theory is not specific to accessibility models, small models, or consumer‑hardware deployments. Every large language model, regardless of size, architecture, or training budget, exhibits the same fundamental failure modes: tolerance for ambiguity, reliance on intent inference, sensitivity to metaphor, and difficulty with underspecified instructions. These behaviors are not defects in the architecture. They are the predictable result of training on natural language, which is inherently ambiguous, metaphor‑rich, and dependent on pragmatic inference.
@@ -458,6 +508,7 @@ The structural argument closes where it began. Accessibility reduces ambiguity. 
 </section>
 <section role="region" aria-labelledby="section-31-§46-methodology-note-proxy-index-for-figure-1">
 <a id="section-31-§46-methodology-note-proxy-index-for-figure-1"></a>
+
 ## §4.6 Methodology Note: Proxy Index for Figure 1
 
 Figure 1 plots two series on independent axes. The left axis, representing ADA Title III federal lawsuit filings, is a verified empirical series drawn from Seyfarth Shaw’s annual litigation analyses. The right axis is a constructed illustrative composite index representing ambiguity‑driven drift pressure on large language models. This section documents the index’s components, sources, weights, and normalization method so that the construct is reproducible in principle and its limitations are explicit.
@@ -467,6 +518,7 @@ The index is not a measurement. No published series directly quantifies ambiguit
 
 <section role="region" aria-labelledby="section-32-component-1-natural-language-training-corpus-scale-weight-40%">
 <a id="section-32-component-1-natural-language-training-corpus-scale-weight-40%"></a>
+
 ### Component 1: Natural-language training corpus scale (weight: 40%)
 
 Operationalized as documented training token counts for notable models by year. Primary sources include Brown et al. (2020), *Language Models are Few‑Shot Learners* (arXiv:2005.14165), documenting the GPT‑3 training corpus at approximately four hundred billion byte‑pair‑encoded tokens, with filtered Common Crawl comprising approximately sixty percent of the weighted training mix; Touvron et al. (2023), *LLaMA: Open and Efficient Foundation Language Models* (arXiv:2302.13971), documenting the LLaMA 65B training corpus at approximately 1.4 trillion tokens; and the Epoch AI Models Dataset, which tracks training dataset size across more than 2,700 models and enables year‑by‑year reconstruction of aggregate token‑scale growth from 2010 onward.
@@ -476,6 +528,7 @@ Token scale is used as a proxy for ambient ambiguity density on the grounds that
 </section>
 <section role="region" aria-labelledby="section-33-component-2-frontier-model-parameter-scale-weight-30%">
 <a id="section-33-component-2-frontier-model-parameter-scale-weight-30%"></a>
+
 ### Component 2: Frontier model parameter scale (weight: 30%)
 
 Operationalized from the Epoch AI notable models database, specifically Rahman and Owen (2024), *The training compute of notable AI models has been doubling roughly every six months*, which documents 428 models with confirmed training compute estimates from 2010 onward, growing at approximately 4.1 times per year, with parameter count tracked as a correlated field.
@@ -485,6 +538,7 @@ Parameter scale is used as a structural proxy because larger models trained on a
 </section>
 <section role="region" aria-labelledby="section-34-component-3-structured-output-failure-rates-from-published-benchmarks-weight-30%">
 <a id="section-34-component-3-structured-output-failure-rates-from-published-benchmarks-weight-30%"></a>
+
 ### Component 3: Structured-output failure rates from published benchmarks (weight: 30%)
 
 Anchored to three published sources providing point‑in‑time failure rate estimates. Lin et al. (2022), *TruthfulQA*, provides a 2021 anchor with a 58 percent truthfulness rate for the best‑performing GPT‑3 model. Srivastava et al. (2022), *BIG‑Bench* (arXiv:2206.04615), found that the best‑performing models achieved average normalized scores below 20 across 204 structured reasoning tasks, establishing a structured‑reasoning failure baseline contemporaneous with peak litigation volume in 2022. The Structured Output Benchmark (arXiv:2604.25359, 2026) evaluated 21 models across three source domains and found that hallucinations inside JSON fields are harder to detect than hallucinations in free‑text responses because they appear structurally correct, directly mapping onto the format‑drift failure modes documented in this thesis’s training logs. Values for years between anchor points are interpolated linearly.
@@ -492,6 +546,7 @@ Anchored to three published sources providing point‑in‑time failure rate est
 </section>
 <section role="region" aria-labelledby="section-35-normalization-and-combination">
 <a id="section-35-normalization-and-combination"></a>
+
 ### Normalization and combination
 
 Each component series is independently normalized to a 0 to 1 scale by subtracting the series minimum and dividing by the series range over the 2010 to 2024 period. The three normalized series are then combined as a weighted sum using the weights stated above (40, 30, 30). The resulting composite is re‑normalized to 0 to 1 for display. No log transformation is applied; the index is linear throughout. The normalization ensures that no single component dominates the composite by virtue of its raw scale.
@@ -499,6 +554,7 @@ Each component series is independently normalized to a 0 to 1 scale by subtracti
 </section>
 <section role="region" aria-labelledby="section-36-what-the-index-supports-and-does-not-support">
 <a id="section-36-what-the-index-supports-and-does-not-support"></a>
+
 ### What the index supports and does not support
 
 The index supports the claim that ambiguity pressure on LLM training environments grew substantially over the 2010 to 2024 period, in a pattern that parallels the growth in digital accessibility litigation. It does not support any causal claim. The correlation coefficient between the two series is approximately 0.91 over the verified 2013 to 2024 period. This figure is reported for completeness and explicitly does not imply that the series are causally related. Both series reflect compounding structural failures in systems built without explicit, rule‑governed constraints. The mechanism is shared. The causation is not.
@@ -506,6 +562,7 @@ The index supports the claim that ambiguity pressure on LLM training environment
 </section>
 <section role="region" aria-labelledby="section-37-§47-mathematics-as-deterministic-language">
 <a id="section-37-§47-mathematics-as-deterministic-language"></a>
+
 ### §4.7 Mathematics as Deterministic Language
 
 Mathematics functions as a deterministic language in the same way accessibility specifications and hardware instruction sets do. It is **explicit**, **typed**, and **intolerant of ambiguity**. A mathematical expression has a single valid interpretation, a single valid ordering, and a single valid outcome given the same inputs. This property makes mathematics an ideal structural backbone for large language models, particularly in domains where correctness, reproducibility, and stability are required.
@@ -517,6 +574,7 @@ This section will be expanded with empirical results from dedicated mathematical
 </section>
 <section role="region" aria-labelledby="section-38-§48-why-mathematics-must-precede-natural-language">
 <a id="section-38-§48-why-mathematics-must-precede-natural-language"></a>
+
 ### §4.8 Why Mathematics Must Precede Natural Language
 
 Mathematics, accessibility specifications, and hardware instruction sets share a common structural property: they are deterministic languages. They define valid operations, valid orderings, and valid outcomes. Natural language does not. When a model is trained on natural language first and mathematical structure second, the model learns ambiguity before it learns constraint. The result is predictable. The mathematical signal is treated as an exception rather than a rule, and the stabilizing effect of deterministic language is diluted by the ambiguity already embedded in the model’s internal representations.
@@ -533,6 +591,7 @@ With this foundation in place, the next chapter turns to the economic consequenc
 </section>
 <section role="region" aria-labelledby="section-39-§5-the-economic-case-quantified-returns-across-six-domains">
 <a id="section-39-§5-the-economic-case-quantified-returns-across-six-domains"></a>
+
 ## §5 The Economic Case: Quantified Returns Across Six Domains
 
 **Before turning to the financial evidence, it is important to recognize that the economic outcomes documented in this chapter are not independent of the structural principles established in Chapter 4; they are the measurable consequences of systems that either adopt deterministic structure early or accumulate ambiguity until it becomes debt.**
@@ -545,6 +604,7 @@ The following subsections present quantified returns across three dimensions: de
 
 <section role="region" aria-labelledby="section-40-§51-development-efficiency-and-code-quality">
 <a id="section-40-§51-development-efficiency-and-code-quality"></a>
+
 ### §5.1 Development Efficiency and Code Quality
 
 Teams that embedded accessibility into development cycles from the beginning saw approximately **twenty‑seven percent improvement** in development cycle efficiency and approximately **thirty‑five percent reduction** in long‑term maintenance costs relative to teams that retrofitted accessibility after initial release. These gains are a direct consequence of standardized and semantic code. The same discipline that produces accessible output also produces cleaner architecture with less accumulated debt.
@@ -556,6 +616,7 @@ These findings reinforce the structural argument established earlier: ambiguity 
 </section>
 <section role="region" aria-labelledby="section-41-§52-user-experience-and-revenue">
 <a id="section-41-§52-user-experience-and-revenue"></a>
+
 ### §5.2 User Experience and Revenue
 
 User experience outcomes are equally concrete. Companies implementing comprehensive accessibility guidelines saw a **sixty‑three percent increase** in overall user satisfaction and **thirty‑seven percent higher** task completion rates across digital platforms. Task completion rate is not a soft metric. It is a direct revenue driver. Every user who cannot complete a task is a transaction that did not occur.
@@ -567,6 +628,7 @@ These outcomes are not isolated. They are the predictable result of systems that
 </section>
 <section role="region" aria-labelledby="section-42-§53-market-scale-and-legal-risk">
 <a id="section-42-§53-market-scale-and-legal-risk"></a>
+
 ### §5.3 Market Scale and Legal Risk
 
 More than 1.3 billion people worldwide live with a disability, collectively controlling trillions in spending power. Organizations that build accessibly from the start gain access to this customer base without additional spend. Organizations that do not build accessibly exclude it entirely, often without realizing it until the exclusion appears as a lawsuit, a churn spike, or a support‑volume anomaly that cannot be explained by any other variable.
@@ -582,12 +644,15 @@ This is the economic consequence of ambiguity allowed to compound over time.
 </section>
 <section role="region" aria-labelledby="section-43-figure-1-ada-title-iii-federal-accessibility-lawsuit-filings-2010-2024-and-constructed-llm-ambiguity-drift-proxy-index">
 <a id="section-43-figure-1-ada-title-iii-federal-accessibility-lawsuit-filings-2010-2024-and-constructed-llm-ambiguity-drift-proxy-index"></a>
+
 ### Figure 1. ADA Title III Federal Accessibility Lawsuit Filings (2010-2024) and Constructed LLM Ambiguity-Drift Proxy Index
 
+![Figure 1. ADA Title III Federal Accessibility Lawsuit Filings and LLM Ambiguity‑Drift Proxy Index](../figures/figure1_chart.svg)
 
 <figure role="group">
 ![Dual-axis line chart showing ADA Title III federal accessibility lawsuit filings increasing from 2010 to 2024 alongside a constructed LLM ambiguity-drift proxy index rising over the same period, with annotations for verified data beginning 2013 and the start of the large LLM era.](../figures/figure1_chart.svg)
 </figure>
+
 **Figure 1**. ADA Title III federal accessibility lawsuit filings (2010–2024) and constructed illustrative proxy index for ambiguity‑driven LLM drift. The left axis shows verified federal lawsuit filing counts from Seyfarth Shaw’s annual ADA Title III analysis (2013–2024), with 2010–2012 values represented as pre‑series estimates. The right axis shows a constructed composite proxy index, normalized to a 0 to 1 scale, representing natural‑language ambiguity density growth, model parameter scale, and documented structured‑output failure rates from published NLP benchmarks. This index is not a measured series. It is an analytical construct. See §4.6 for full methodology.
 
 **Correlation does not imply causation**.  
@@ -602,12 +667,14 @@ The surge in ADA Title III federal filings from 2018 onward was driven substanti
 </section>
 <section role="region" aria-labelledby="section-44-§6-real-world-evidence-healthcare-engineering-and-government">
 <a id="section-44-§6-real-world-evidence-healthcare-engineering-and-government"></a>
+
 ## §6 Real-World Evidence: Healthcare, Engineering, and Government
 
 The economic case for accessibility‑first design is not theoretical. It is documented in operational budget lines, patient outcomes, defect rates, and revenue figures across multiple sectors. Healthcare and software engineering illustrate the compounding return on early accessibility investment with particular clarity, because in both cases the cost of inaccessibility is measured in concrete and auditable outcomes rather than estimates.
 
 <section role="region" aria-labelledby="section-45-61-healthcare-accessibility-as-operational-infrastructure">
 <a id="section-45-61-healthcare-accessibility-as-operational-infrastructure"></a>
+
 ### 6.1 Healthcare: Accessibility as Operational Infrastructure
 
 The United States Social Security Administration’s shift to accessible online services produced a direct and measurable operational result. The agency saved millions of dollars in operational costs as in‑person visits and call‑center volume declined, particularly among seniors and users with limited digital proficiency. Accessibility did not add cost to service delivery. It reduced cost by enabling users to complete tasks independently that previously required staff assistance.
@@ -623,6 +690,7 @@ In digital banking, one accessible self‑service implementation reduced call‑
 </section>
 <section role="region" aria-labelledby="section-46-§62-software-engineering-accessibility-as-code-quality">
 <a id="section-46-§62-software-engineering-accessibility-as-code-quality"></a>
+
 ### §6.2 Software Engineering: Accessibility as Code Quality
 
 Teams practicing proactive accessibility saw approximately twenty‑seven percent improvement in development‑cycle efficiency and approximately thirty‑five percent reduction in long‑term maintenance costs. These gains are not attributable to accessibility work alone. They are attributable to the discipline that accessible development requires. Semantic and well‑structured code is inherently more maintainable, more testable, and more resistant to regression than code written without structural constraints. Accessibility is the constraint that enforces the discipline. Remove the constraint and the discipline erodes.
@@ -634,6 +702,7 @@ The innovation spillover from accessibility work has historically produced the m
 </section>
 <section role="region" aria-labelledby="section-47-§63-government-services-accessibility-as-governance-infrastructure">
 <a id="section-47-§63-government-services-accessibility-as-governance-infrastructure"></a>
+
 ### §6.3 Government Services: Accessibility as Governance Infrastructure
 
 Government services provide some of the clearest evidence that accessibility is not an add‑on but a structural property that determines whether a system functions at scale. Public‑sector systems operate under statutory mandates, fixed budgets, and high audit exposure. When accessibility is embedded from the outset, the result is lower operational cost, higher compliance, and fewer audit findings. When accessibility is deferred, the result is predictable: emergency retrofits, procurement overruns, and multi‑year remediation cycles that consume entire program budgets.
@@ -654,6 +723,7 @@ Accessibility is not a policy preference. It is a structural property. Section 7
 </section>
 <section role="region" aria-labelledby="section-48-§7-hardware-as-proof-rdna3-isa-and-the-ambiguity-penalty">
 <a id="section-48-§7-hardware-as-proof-rdna3-isa-and-the-ambiguity-penalty"></a>
+
 ## §7 Hardware as Proof: RDNA3 ISA and the Ambiguity Penalty
 
 The AMD RDNA3 Instruction Set Architecture provides the most technically precise evidence available for the central claim of this thesis: ambiguity inserted at the structural level propagates downstream and compounds. The ISA documents a set of rules that, when followed, produce correct output at rated throughput. When violated, the system does not stop. It continues, silently wrong. The confidence of the output tells you nothing about its correctness.
@@ -662,6 +732,7 @@ This is not a metaphor for accessibility failures. It is the same failure mode e
 
 <section role="region" aria-labelledby="section-49-71-silent-failure-as-architectural-property">
 <a id="section-49-71-silent-failure-as-architectural-property"></a>
+
 ### 7.1 Silent Failure as Architectural Property
 
 There is a category of error in machine learning that does not announce itself. No exception is thrown. No warning appears in the logs. The model trains. The loss curve descends. The checkpoint saves cleanly. And somewhere inside, the output is wrong in a way that is invisible until a human with the right technical background looks closely enough to notice.
@@ -677,6 +748,7 @@ Across twelve documented training runs, the following failure modes were encount
 </section>
 <section role="region" aria-labelledby="section-50-§72-isa-hazards-and-their-accessibility-parallels">
 <a id="section-50-§72-isa-hazards-and-their-accessibility-parallels"></a>
+
 ### §7.2 ISA Hazards and Their Accessibility Parallels
 
 The following ISA‑level hazards were documented through systematic extraction of AMD’s published RDNA3 Shader Instruction Set Architecture reference. Each has a direct structural parallel in accessibility design, not as analogy but as the same failure mode expressed at a different layer of the stack.
@@ -691,13 +763,23 @@ The following ISA‑level hazards were documented through systematic extraction 
 
 **Store visibility requires VScnt drain** (ISA §8.2). S_WAITCNT does not drain VScnt. Triton does not emit S_WAITCNT_VSCNT null, 0, meaning stores are not visible across kernels. Accessibility parallel: an accommodation flag logged but not propagated downstream.
 
-*8Table 3. RDNA3 ISA hazards and their structural parallels in accessibility design**
+*Table 3.*
 
-**ISA Hazard****Hardware Effect****Accessibility Parallel**Missing WMMA V_NOP bubbleSilent wrong matmul resultsMissing heading hierarchy: corrupted document outline for all downstream parsersEXEC mask not restored before WMMAIncorrect attention scoresARIA role present but not propagated: false compliance signalFLAT partial wait (not waitcnt 0)Race conditions and stale readsPartial accessibility audit: undetected downstream failuresS_BARRIER without lgkmcnt drainData race in tile kernelsGrievance filed but not implemented: stale operational stateVScnt not drained before kernel endStores not visible cross‑kernelAccommodation flag logged but not propagated: silent data lossVOPD silently skipped in wave64Invisible throughput lossInaccessible content silently excluded from AI discovery
+RDNA3 ISA hazards and their structural parallels in accessibility design**
+
+| **ISA Hazard** | **Hardware Effect** | **Accessibility Parallel** |
+| --- | --- | --- |
+| Missing WMMA V_NOP bubble | Silent wrong matmul results | Missing heading hierarchy: corrupted document outline for all downstream parsers |
+| EXEC mask not restored before WMMA | Incorrect attention scores | ARIA role present but not propagated: false compliance signal |
+| FLAT partial wait (not waitcnt 0) | Race conditions and stale reads | Partial accessibility audit: undetected downstream failures |
+| S_BARRIER without lgkmcnt drain | Data race in tile kernels | Grievance filed but not implemented: stale operational state |
+| VScnt not drained before kernel end | Stores not visible cross‑kernel | Accommodation flag logged but not propagated: silent data loss |
+| VOPD silently skipped in wave64 | Invisible throughput loss | Inaccessible content silently excluded from AI discovery |
 
 </section>
 <section role="region" aria-labelledby="section-51-§73-the-known-working-path-structure-as-the-fix">
 <a id="section-51-§73-the-known-working-path-structure-as-the-fix"></a>
+
 ### §7.3 The Known-Working Path: Structure as the Fix
 
 After twelve documented training runs, a fully RDNA3‑safe QLoRA pipeline was established. The configuration that produces stable and correct results requires BF16 compute with FP32 accumulators, no Triton kernels, no FlashAttention, ROCm‑native matmuls only (rocBLAS and hipBLAS), standard PEFT QLoRA adapters with no fused kernels, and Transformers with Accelerate only.
@@ -712,6 +794,7 @@ ROCm 7.2.4 subsequently introduced kernel‑correctness updates that partially a
 </section>
 <section role="region" aria-labelledby="section-52-§8-ai-brittleness-in-clinical-contexts-when-silent-failures-meet-healthcare">
 <a id="section-52-§8-ai-brittleness-in-clinical-contexts-when-silent-failures-meet-healthcare"></a>
+
 ## §8 AI Brittleness in Clinical Contexts: When Silent Failures Meet Healthcare
 
 Healthcare is now one of the fastest‑moving domains for AI deployment. It is also, by every operational measure, the domain where silent failure is most dangerous. Every large language model trained on general internet data carries a buried assumption: that the user communicates in hearing‑centric, neurotypical, able‑bodied English prose. When Deaf, autistic, ADHD, chronically ill, or otherwise disabled communication patterns meet a general‑purpose model, the cracks appear immediately. The issue is not user clarity. The issue is that the model was never trained to understand them.
@@ -720,6 +803,7 @@ The structural brittleness documented at the hardware level in §7 appears again
 
 <section role="region" aria-labelledby="section-53-§81-twelve-structural-failure-patterns">
 <a id="section-53-§81-twelve-structural-failure-patterns"></a>
+
 ### §8.1 Twelve Structural Failure Patterns
 
 The following patterns are documented across healthcare administration, clinical care coordination, and digital access. Each is a structural failure that AI systems inherit when deployed into the same environment without correction.
@@ -747,6 +831,7 @@ Departmental referral loops with no ownership. Diagnostic overshadowing in neuro
 </section>
 <section role="region" aria-labelledby="section-54-§82-industry-validation-ai-agent-accessibility-findings">
 <a id="section-54-§82-industry-validation-ai-agent-accessibility-findings"></a>
+
 ### §8.2 Industry Validation: AI Agent Accessibility Findings
 
 One of the most sophisticated AI‑first engineering organizations in the world published findings on deploying AI agents to identify and fix accessibility issues in code. Their conclusion was unambiguous. AI agents cannot autonomously fix accessibility. Human oversight is not optional. It is structurally required.
@@ -758,6 +843,7 @@ Every one of these failures is a version of the silent wrong result documented a
 </section>
 <section role="region" aria-labelledby="section-55-§83-why-these-failures-require-an-oversight-framework">
 <a id="section-55-§83-why-these-failures-require-an-oversight-framework"></a>
+
 ### §8.3 Why These Failures Require an Oversight Framework
 
 The brittleness documented in clinical workflows is not a collection of isolated defects. It is the predictable behavior of systems that lack explicit structural rules. The same silent‑failure patterns that appear in RDNA3 hardware and in accessibility pipelines appear again in healthcare AI: writes that do not propagate, operations that occur out of order, states that are never synchronized, and outputs that look correct while being wrong in ways no downstream system can detect.
@@ -776,6 +862,7 @@ Section 9 defines that framework.
 </section>
 <section role="region" aria-labelledby="section-56-§9-a-framework-for-oversight-policy-as-instruction-set">
 <a id="section-56-§9-a-framework-for-oversight-policy-as-instruction-set"></a>
+
 ## §9 A Framework for Oversight: Policy as Instruction Set
 
 The failures documented at the hardware level, the model level, the application level, and the healthcare system level share a common structure. They are invisible to the people deploying the systems. They are visible to the people most affected by the systems. And the people most affected are systematically excluded from the decision‑making processes that govern deployment.
@@ -784,6 +871,7 @@ The lesson from RDNA3, from accessibility engineering, and from clinical workflo
 
 <section role="region" aria-labelledby="section-57-91-five-structural-requirements">
 <a id="section-57-91-five-structural-requirements"></a>
+
 ### 9.1 Five Structural Requirements
 
 1. **Mandatory pre‑deployment accessibility testing with disabled users**.  
@@ -809,12 +897,14 @@ Organizations deploying AI in healthcare or administrative contexts should be re
 </section>
 <section role="region" aria-labelledby="section-58-§10-conclusion-the-constraint-that-makes-everything-else-work">
 <a id="section-58-§10-conclusion-the-constraint-that-makes-everything-else-work"></a>
+
 ## §10 Conclusion: The Constraint That Makes Everything Else Work
 
 Accessibility is the constraint that eliminates the largest categories of downstream cost. It is not a burden on the budget. It is the discipline that protects it. Across six domains of evidence, the finding is consistent: early accessibility investment produces compounding returns; deferred accessibility produces compounding debt. The only difference between the two outcomes is when the decision is made.
 
 <section role="region" aria-labelledby="section-59-101-the-rdna3-closing-frame">
 <a id="section-59-101-the-rdna3-closing-frame"></a>
+
 ### 10.1 The RDNA3 Closing Frame
 
 The RDNA3 parallel holds here as a closing frame, not as metaphor but as evidence. RDNA3 compute units require structured and typed instruction streams to perform at rated throughput. When the structure is correct, the hardware behaves predictably. When the structure is ambiguous, the hardware continues operating and produces output that looks correct but is not.
@@ -826,6 +916,7 @@ The twelve training runs documented in this research demonstrate this principle 
 </section>
 <section role="region" aria-labelledby="section-60-§102-the-market-math-and-the-moral-arithmetic">
 <a id="section-60-§102-the-market-math-and-the-moral-arithmetic"></a>
+
 ### §10.2 The Market Math and the Moral Arithmetic
 
 The market math closes the financial case. More than 1.3 billion disabled people, trillions in collective spending power, a surge of more than three hundred percent in accessibility lawsuits from 2018 to 2023, and an average lawsuit cost of three hundred fifty thousand dollars before remediation: this is not a niche compliance risk. It is the mainstream market reality, and it is accelerating.
@@ -842,6 +933,7 @@ The failure modes documented here, at the hardware level, at the model level, an
 </section>
 <section role="region" aria-labelledby="section-61-references">
 <a id="section-61-references"></a>
+
 ## References
 
 1. 365 Researcher. "Accessibility from the Start: A Research-Backed ROI Digest." Internal Research Digest, 2025.
@@ -878,6 +970,7 @@ The failure modes documented here, at the hardware level, at the model level, an
 </section>
 <section role="region" aria-labelledby="section-62-appendix-a-empirical-evidence-rdna3-training-logs">
 <a id="section-62-appendix-a-empirical-evidence-rdna3-training-logs"></a>
+
 ## Appendix A: Empirical Evidence: RDNA3 Training Logs
 
 All evidence is drawn from real training and inference logs collected on an RDNA3 GPU (Radeon RX 7700 XT) using ROCm 7.2.1/7.2.4. Full screenshots and logs are available at: [Appendix A](../logs/appendix-a.md)
@@ -886,10 +979,26 @@ All screenshots in the repository include descriptive alt text for screen‑read
 
 **Table A1.** Summary of empirical evidence from RDNA3 training and inference logs, May-June 2026.
 
-Evidence IDDateModel / RunKey Finding SupportedA1May 28, 2026GPT‑Neo‑125M QLoRA DemoStable BF16 training; hipBLASLt override warning; no Triton kernels; correct gradient behaviorA2May 29, 2026Qwen2.5‑3B QLoRA TrainingSDMA interaction; hipBLASLt fallback; stable BF16 compute; no Triton in successful runsA3May 30, 2026TinyLlama Training OutputLong‑running stability with BF16; no FLAT_SCRATCH faults; no WMMA‑to‑FLAT deadlocksA4June 6, 2026Qwen2.5‑3B Inference StabilityEXEC masking correctness; no partial‑tile corruption; stable inference after LoRA mergeA5June 7, 2026Post‑RDNA3‑Fix Qwen2.5‑3BSDMA required for stable training; no hangs; correct WMMA ordering; RDNA3‑safe path validatedA7June 10, 2026QLoRA Training (10k Dataset)Stable QLoRA on RDNA3; no MFMA hazards; no EXEC‑mask desync; smooth LR decayA8June 10, 2026Qwen2.5‑3B MergeSuccessful LoRA‑into‑base merge; no RDNA3 faults; clean model artifact write‑outA9June 10, 2026TinyLlama Training RunStable gradient checkpointing; smooth loss descent 3.6 → 1.4; no FLAT_SCRATCH faultsA10June 10, 2026TinyLlama LoRA MergeCorrect base‑model loading; stable merge‑and‑unload; clean artifact generationA11June 10, 2026First Self‑Instruct RunGPU‑accelerated model load; no RDNA3 faults; stable environment for self‑instructA11.1June 10, 2026I/O Consistency ReviewADA dataset integrity verified; accessibility‑focused plain‑language generation confirmedA12June 12, 2026First Full 3‑Epoch QLoRA CycleLoss 2.711 → 0.18–0.21; 11,764 examples; 2,208 steps; no GPU faultsA12.1June 12, 2026TinyLlama 3‑Epoch RunStable 3‑epoch cycle; loss 2.0 → 0.3; clean LoRA adapter exportA13June 13, 2026QLoRA Chain TrainFirst fully stable chain‑train run; clean MD5 verification; stable training loop
+| Evidence ID | Date | Model / Run | Key Finding Supported |
+| --- | --- | --- | --- |
+| A1 | May 28, 2026 | GPT‑Neo‑125M QLoRA Demo | Stable BF16 training; hipBLASLt override warning; no Triton kernels; correct gradient behavior |
+| A2 | May 29, 2026 | Qwen2.5‑3B QLoRA Training | SDMA interaction; hipBLASLt fallback; stable BF16 compute; no Triton in successful runs |
+| A3 | May 30, 2026 | TinyLlama Training Output | Long‑running stability with BF16; no FLAT_SCRATCH faults; no WMMA‑to‑FLAT deadlocks |
+| A4 | June 6, 2026 | Qwen2.5‑3B Inference Stability | EXEC masking correctness; no partial‑tile corruption; stable inference after LoRA merge |
+| A5 | June 7, 2026 | Post‑RDNA3‑Fix Qwen2.5‑3B | SDMA required for stable training; no hangs; correct WMMA ordering; RDNA3‑safe path validated |
+| A7 | June 10, 2026 | QLoRA Training (10k Dataset) | Stable QLoRA on RDNA3; no MFMA hazards; no EXEC‑mask desync; smooth LR decay |
+| A8 | June 10, 2026 | Qwen2.5‑3B Merge | Successful LoRA‑into‑base merge; no RDNA3 faults; clean model artifact write‑out |
+| A9 | June 10, 2026 | TinyLlama Training Run | Stable gradient checkpointing; smooth loss descent 3.6 → 1.4; no FLAT_SCRATCH faults |
+| A10 | June 10, 2026 | TinyLlama LoRA Merge | Correct base‑model loading; stable merge‑and‑unload; clean artifact generation |
+| A11 | June 10, 2026 | First Self‑Instruct Run | GPU‑accelerated model load; no RDNA3 faults; stable environment for self‑instruct |
+| A11.1 | June 10, 2026 | I/O Consistency Review | ADA dataset integrity verified; accessibility‑focused plain‑language generation confirmed |
+| A12 | June 12, 2026 | First Full 3‑Epoch QLoRA Cycle | Loss 2.711 → 0.18–0.21; 11,764 examples; 2,208 steps; no GPU faults |
+| A12.1 | June 12, 2026 | TinyLlama 3‑Epoch Run | Stable 3‑epoch cycle; loss 2.0 → 0.3; clean LoRA adapter export |
+| A13 | June 13, 2026 | QLoRA Chain Train | First fully stable chain‑train run; clean MD5 verification; stable training loop |
 
 <section role="region" aria-labelledby="section-63-a1-notes-on-system-stability">
 <a id="section-63-a1-notes-on-system-stability"></a>
+
 ### A.1 Notes on System Stability
 
 The evidence in Table A1 demonstrates that RDNA3 instability is structural rather than incidental. The hazards documented in §7 appear consistently across models, datasets, and training configurations. Stability is achieved only when the training pipeline respects the architectural rules documented in the RDNA3 ISA: correct WMMA ordering, correct EXEC‑mask handling, full waitcnt drains, and ROCm‑native matmuls.
