@@ -421,6 +421,8 @@ The following table documents the status of each hazard across the two ROCm vers
 | VOPD Silent Skip (Wave64) | Unfixed. Throughput loss with no warning. | Improved. Fewer Wave64 emissions. | Yes. Explicitly target Wave32. |
 | SDMA Behavior Under Load | Unfixed. Must be manually enabled. | Confirmed stable when enabled. | No (verify SDMA is not disabled). |
 | Waitcnt Misalignment | Unfixed. Partial waits and dlc inversion. | Improved. More complete insertion. | Yes. Avoid FLAT in Triton hot paths. |
+
+
 **ROCm 7.2.4 milestone:**  
 ROCm 7.2.4 represents the first version of ROCm suitable for stable, multi hour QLoRA training on consumer RDNA3 hardware. The first end to end validation run on ROCm 7.2.4 (Qwen2.5 Coder 3B, 27,224 line code dataset, LoRA rank 64, NF4 quantization) completed with zero hazards observed. No MFMA hazards, no EXEC mask desync, no waitcnt fence issues, no SDMA stalls, no NaNs, and no divergence.
 
