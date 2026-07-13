@@ -4,4 +4,4 @@ models/
 .env
 venv/
 *.swp
-.vscode
+./vscode
